@@ -1,38 +1,37 @@
 # chunker
 
-Pre-generate Minecraft worlds before players explore them. Choose an area on a live map or run a job from the command line. chunker writes the chunks directly to the world folder while the server is stopped.
+Pre-generate Minecraft worlds while the server is stopped. Select an area on a live map or run [chunker-worldgen](https://github.com/mochensky/chunker-worldgen) through the [chunker CLI](README/en/README.md#command-line).
 
 Currently supports **Minecraft Java Edition 26.3** only. Support for other versions is planned.
 
 ## Documentation
 
-- ### [English](README/en/README.md)
-- ### [Русский](README/ru/README.md)
-
-[Download](https://github.com/mochensky/chunker/releases/latest) · [Quick start](#quick-start) · [Features](#features) · [Benchmarks](#benchmarks)
+- [English](README/en/README.md)
+- [Русский](README/ru/README.md)
 
 ## Quick start
 
 > [!IMPORTANT]
 > Stop the server or close the single-player world and make a backup first. Paper 26.3 build 277 uses a world layout that chunker cannot open directly.
 
-1. [Download chunker](https://github.com/mochensky/chunker/releases/latest) for your platform.
+1. [Download chunker](https://github.com/mochensky/chunker/releases/latest) for your platform or [build from source](README/en/README.md#installation).
 2. Place the binary next to `server.properties` or `level.dat`.
 3. Run it from that folder. On Linux x86-64, use the commands below.
 
-```bash
-chmod +x chunker-linux-amd64
-./chunker-linux-amd64 serve --host 127.0.0.1
-```
+   ```bash
+   chmod +x chunker-linux-amd64
+   ./chunker-linux-amd64 serve --host 127.0.0.1
+   ```
 
-Open the printed link on the same computer. Select a dimension and area, leave **Skip chunks that already exist** enabled and click **Start generation**.
+4. Open the printed link on the same computer. For remote access, follow the [VPS setup guide](README/en/README.md#deploying-on-a-vps).
+5. Select a dimension and area, leave **Skip chunks that already exist** enabled and click **Start generation**.
 
 ## Features
 
 - **Live map** - switch between terrain and biomes and follow generation in real time.
 - **Area selection** - draw a square, circle or rectangle in the Overworld, the Nether or the End.
 - **Job controls** - estimate disk usage and time, pause a job or resume it after a restart.
-- **Terrain only** - leave structure placement, ores, trees and other features to the server.
+- **[Terrain only](README/en/README.md#pre-generation-with-24-threads)** - leave structure placement, ores, trees and other features to the server.
 
 <a id="performance"></a>
 
@@ -52,15 +51,8 @@ Open the printed link on the same computer. Select a dimension and area, leave *
 
 Medians of three runs on a Ryzen 9 9900X with 24 workers, using adapted copies of a Paper world. Timings exclude server startup and shutdown.
 
-[Full comparison and limitations](README/en/README.md#chunker-vs-chunky) · [Offline throughput by mode](README/en/README.md#pre-generation-with-24-threads) · [Test setup and results](https://github.com/mochensky/chunker-worldgen/blob/main/README/en/README.md#performance)
-
-## See also
-
-[Installation](README/en/README.md#installation) · [Command line](README/en/README.md#command-line) · [VPS setup](README/en/README.md#deploying-on-a-vps)
-
-## Related projects
-
-[chunker-worldgen](https://github.com/mochensky/chunker-worldgen) - the Rust library that generates chunks and writes the world files for chunker.
+- [Full comparison and limitations](README/en/README.md#chunker-vs-chunky)
+- [Benchmark setup and results](https://github.com/mochensky/chunker-worldgen/blob/main/README/en/README.md#performance)
 
 ## License
 
