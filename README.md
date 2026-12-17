@@ -33,17 +33,19 @@ Open the printed link on the same computer. Select a dimension and area, leave *
 
 ## Benchmarks
 
-### chunker vs. Chunky
+### chunker vs. Chunky · 2.56× the first-pass throughput
 
-On 4,225 Overworld chunks, the default offline pass reduced generation time on the running server by **42%**. Total time to fully generated chunks changed by just 0.18 s.
+**1,545 vs. 605 chunks/s** on the same 4,225 Overworld chunks. chunker saves decorated chunks offline. Chunky runs inside Paper and finishes lighting and initial mob spawning in the same pass.
 
-| Workflow | Offline | On Paper | Total to `full` |
-|---|---:|---:|---:|
-| [Chunky](https://modrinth.com/plugin/chunky/version/IGu4woND) alone | - | 6.99 s | 6.99 s |
-| chunker + Chunky | 2.73 s | **4.08 s** | **6.81 s** |
-| chunker `--terrain-only` + Chunky | 2.04 s | 5.12 s | 7.14 s |
+| First pass | Chunks/s | vs. Chunky | Saved status | Total to `full` |
+|---|---:|---:|---|---:|
+| **chunker** | **1,545** | **2.56×** | `features` | **6.81 s** |
+| chunker `--terrain-only` | **2,073** | **3.43×** | `terrain` | 7.14 s |
+| [Chunky on Paper](https://modrinth.com/plugin/chunky/version/IGu4woND) | 605 | 1.00× | `full` | 6.99 s |
 
-Medians of three runs on a Ryzen 9 9900X with 24 workers. We adapted copies of the Paper world for the test. Chunky finished the remaining work in both offline workflows. Totals are medians of individual runs and exclude server startup and shutdown.
+**Time to fully generated chunks** includes Chunky finishing the remaining work after either offline mode. With default chunker settings, time on the running server fell by **42%** (6.99 s to 4.08 s). Total time fell by 0.18 s.
+
+Medians of three runs on a Ryzen 9 9900X with 24 workers, using adapted copies of a Paper world. Timings exclude server startup and shutdown.
 
 [Full comparison and limitations](README/en/README.md#chunker-vs-chunky) · [Offline throughput by mode](README/en/README.md#pre-generation-with-24-threads) · [Test setup and results](https://github.com/mochensky/chunker-worldgen/blob/main/README/en/README.md#performance)
 
