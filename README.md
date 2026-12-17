@@ -1,42 +1,44 @@
 # chunker
 
-A fast pre-generator for Minecraft: Java Edition worlds, with a web interface.
+A Minecraft Java Edition 26.3 world pre-generator written in Rust. Select an area on a live map or use the command line to generate chunks before players explore them.
 
-## Documentation:
- - ### [English](README/en/README.md)
- - ### [Русский](README/ru/README.md)
+> [!NOTE]
+> This is an unofficial project. It is not affiliated with or endorsed by Mojang or Microsoft.
 
-## Overview
+## Documentation
 
-chunker generates the chunks of a server or single-player world ahead of time, so that players do not wait for terrain and the server does not spend its ticks on generation. It produces the same chunks as the vanilla server, block for block: terrain, structures, trees, ores and the mobs that structures place. On a modern desktop CPU it generates more than a thousand chunks per second, while the server and Chunky usually manage 100–300.
+- ### [English](README/en/README.md)
+- ### [Русский](README/ru/README.md)
 
-You choose the area on a live map in the browser, start the task and follow its progress. This works the same on a home computer and on a VPS or hosting.
+## Features
 
-Supported version: Minecraft 26.3. Generation is done by the [chunker-worldgen](https://github.com/mochensky/chunker-worldgen) library.
+- **Live map** - switch between terrain and biomes, select an area and follow generation in your browser.
+- **Area selection** - generate a square, circle or rectangle in the Overworld, the Nether or the End.
+- **Estimates** - check the chunk count, expected disk usage and estimated time before starting.
+- **Job controls** - pause, resume or cancel a job. Resume interrupted jobs after a restart.
+- **Terrain only** - let the server place structures and features when it loads the chunks.
+- **Command line** - run a job without starting the web interface.
 
 ## Quick start
 
-Download the binary for your OS from the [releases page](https://github.com/mochensky/chunker/releases/latest), stop the Minecraft server, put the binary into the server folder and run it:
+> [!IMPORTANT]
+> Stop the server or close the single-player world and make a backup before writing to it.
+
+Download the binary for your platform from [Releases](https://github.com/mochensky/chunker/releases/latest). For example, on Linux x86-64, put the binary next to `server.properties` or `level.dat` and run it from that folder.
 
 ```bash
 chmod +x chunker-linux-amd64
-./chunker-linux-amd64
+./chunker-linux-amd64 serve --host 127.0.0.1
 ```
 
-The program prints a link with an access token. Open it in the browser, choose the area and start the generation.
+Open the printed link on the same computer. Choose the dimension and area, leave **Skip chunks that already exist** enabled and click **Start generation**.
 
-Or build it from source:
+See [Installation](README/en/README.md#installation) for other platforms and source builds, [Command line](README/en/README.md#command-line) for unattended jobs and [VPS setup](README/en/README.md#deploying-on-a-vps) for remote access.
 
-```bash
-git clone https://github.com/mochensky/chunker
-cd chunker
-cargo build --release
-```
+## Related projects
 
-See the full guide in the documentation linked above.
+[chunker-worldgen](https://github.com/mochensky/chunker-worldgen) - the Rust library that generates chunks and writes the world files for chunker.
 
 ## License
 
-MIT or Apache-2.0, at your option.
-
-Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
