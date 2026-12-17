@@ -33,15 +33,15 @@ Open the printed link on the same computer. Select a dimension and area, leave *
 
 ## Benchmarks
 
-### chunker vs. Chunky · 2.56× the first-pass throughput
+### chunker vs. Chunky (24 workers)
 
 **1,545 vs. 605 chunks/s** on the same 4,225 Overworld chunks. chunker saves decorated chunks offline. Chunky runs inside Paper and finishes lighting and initial mob spawning in the same pass.
 
-| First pass | Chunks/s | vs. Chunky | Saved status | Total to `full` |
+| First pass | Chunks/s | First-pass speedup | Saved status | Total to `full` |
 |---|---:|---:|---|---:|
-| **chunker** | **1,545** | **2.56×** | `features` | **6.81 s** |
-| chunker `--terrain-only` | **2,073** | **3.43×** | `terrain` | 7.14 s |
-| [Chunky on Paper](https://modrinth.com/plugin/chunky/version/IGu4woND) | 605 | 1.00× | `full` | 6.99 s |
+| **chunker** | **1,545** | **2.56x** | `features` | **6.81 s** |
+| chunker `--terrain-only` | **2,073** | **3.43x** | `terrain` | 7.14 s |
+| [Chunky on Paper](https://modrinth.com/plugin/chunky/version/IGu4woND) | 605 | 1.00x | `full` | 6.99 s |
 
 **Time to fully generated chunks** includes Chunky finishing the remaining work after either offline mode. With default chunker settings, time on the running server fell by **42%** (6.99 s to 4.08 s). Total time fell by 0.18 s.
 
