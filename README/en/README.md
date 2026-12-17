@@ -1,6 +1,8 @@
 # chunker
 
-A Minecraft Java Edition 26.3 world pre-generator written in Rust. Select an area on a live map or use the command line to generate chunks before players explore them.
+A world pre-generator for Minecraft Java Edition written in Rust. Select an area on a live map or use the command line to generate chunks before players explore them.
+
+Only **Minecraft Java Edition 26.3** is currently supported. Support for other versions is planned.
 
 > [!IMPORTANT]
 > Stop the server or close the single-player world and make a backup before writing to it.
