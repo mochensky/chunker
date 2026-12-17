@@ -4,7 +4,12 @@ Pre-generate Minecraft worlds before players explore them. Choose an area on a l
 
 Currently supports **Minecraft Java Edition 26.3** only. Support for other versions is planned.
 
-[Download](https://github.com/mochensky/chunker/releases/latest) · [Quick start](#quick-start) · [Features](#features) · [Benchmarks](#benchmarks) · [Documentation](#documentation)
+## Documentation
+
+- ### [English](README/en/README.md)
+- ### [Русский](README/ru/README.md)
+
+[Download](https://github.com/mochensky/chunker/releases/latest) · [Quick start](#quick-start) · [Features](#features) · [Benchmarks](#benchmarks)
 
 ## Quick start
 
@@ -49,9 +54,7 @@ Medians of three runs on a Ryzen 9 9900X with 24 workers, using adapted copies o
 
 [Full comparison and limitations](README/en/README.md#chunker-vs-chunky) · [Offline throughput by mode](README/en/README.md#pre-generation-with-24-threads) · [Test setup and results](https://github.com/mochensky/chunker-worldgen/blob/main/README/en/README.md#performance)
 
-## Documentation
-
-[English guide](README/en/README.md) · [Русский](README/ru/README.md)
+## See also
 
 [Installation](README/en/README.md#installation) · [Command line](README/en/README.md#command-line) · [VPS setup](README/en/README.md#deploying-on-a-vps)
 
