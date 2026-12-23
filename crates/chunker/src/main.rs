@@ -5,6 +5,7 @@ static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 
 mod compare;
 mod discover;
+mod structures;
 mod web;
 
 use std::path::PathBuf;
@@ -13,8 +14,10 @@ use std::time::Duration;
 
 use anyhow::{Context, Result};
 use chunker_worldgen::job::{JobSpec, JobState, Shape};
-use chunker_worldgen::{World, WorldOptions};
+use chunker_worldgen::{StructureFilter, World, WorldOptions};
 use clap::{Parser, Subcommand, ValueEnum};
+
+use structures::OpenWorld;
 
 #[derive(Parser)]
 #[command(
@@ -85,6 +88,10 @@ enum Command {
         /// Only terrain (saved at `terrain`; the server places features and structures).
         #[arg(long)]
         terrain_only: bool,
+        /// Structures to generate: `all`, `none`, or ids of structure sets or structures separated
+        /// by commas, for example `villages,strongholds`.
+        #[arg(long, default_value = "all", value_parser = structures::parse_arg)]
+        structures: StructureFilter,
     },
     /// Print world information.
     Info,
@@ -143,6 +150,7 @@ fn main() -> Result<()> {
         server_jar: cli.server_jar.clone(),
         cache_dir: cli.cache_dir.clone().unwrap_or_else(default_cache_dir),
         allow_download: !cli.offline,
+        ..Default::default()
     };
     let command = cli.command.unwrap_or(Command::Serve {
         host: "0.0.0.0".into(),
@@ -159,14 +167,16 @@ fn main() -> Result<()> {
     {
         // Without --path, open the current folder if it is a world or server; otherwise the UI asks.
         let engine = match &cli.path {
-            Some(_) => Some(World::open(options.clone()).context("opening world")?),
-            None if crate::discover::probe(&options.path).is_some() => match World::open(options.clone()) {
-                Ok(e) => Some(e),
-                Err(e) => {
-                    tracing::warn!("could not open the current folder: {e:#}");
-                    None
+            Some(_) => Some(OpenWorld::open(options.clone(), None).context("opening world")?),
+            None if crate::discover::probe(&options.path).is_some() => {
+                match OpenWorld::open(options.clone(), None) {
+                    Ok(e) => Some(e),
+                    Err(e) => {
+                        tracing::warn!("could not open the current folder: {e:#}");
+                        None
+                    }
                 }
-            },
+            }
             None => None,
         };
         if engine.is_none() {
@@ -179,7 +189,12 @@ fn main() -> Result<()> {
             .build()?;
         return runtime.block_on(web::serve(slot, host, port, token, no_auth));
     }
-    let engine = World::open(options).context("opening world")?;
+    let structures = match &command {
+        Command::Generate { structures, .. } => Some(structures.clone()),
+        _ => None,
+    };
+    let open = OpenWorld::open(options, structures).context("opening world")?;
+    let engine = open.world.clone();
 
     match command {
         Command::Info => {
@@ -221,8 +236,9 @@ fn main() -> Result<()> {
             shape,
             threads,
             terrain_only,
+            structures: _,
         } => run_headless(
-            engine,
+            &open,
             JobSpec {
                 dimension,
                 center_x: center.0,
@@ -243,8 +259,9 @@ fn main() -> Result<()> {
     }
 }
 
-fn run_headless(engine: Arc<World>, spec: JobSpec) -> Result<()> {
-    let job = engine.start(spec)?;
+fn run_headless(open: &OpenWorld, spec: JobSpec) -> Result<()> {
+    let engine: &Arc<World> = &open.world;
+    let job = open.start(spec)?;
     let mut last_log = std::time::Instant::now();
     loop {
         std::thread::sleep(Duration::from_millis(50));
@@ -254,7 +271,7 @@ fn run_headless(engine: Arc<World>, spec: JobSpec) -> Result<()> {
         }
         last_log = std::time::Instant::now();
         let s = job.snapshot();
-        let done = s.generated_chunks + s.skipped_chunks;
+        let done = (s.generated_chunks + s.skipped_chunks).min(s.total_chunks);
         let pct = if s.total_chunks > 0 {
             done as f64 * 100.0 / s.total_chunks as f64
         } else {

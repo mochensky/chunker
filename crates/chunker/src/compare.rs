@@ -72,6 +72,14 @@ fn decode_blocks(chunk: &Compound) -> Vec<(i8, Vec<String>)> {
     out
 }
 
+/// The generation status; the key is lowercase since 26.4.
+fn status(chunk: &Compound) -> &str {
+    chunk
+        .get_str("status")
+        .or_else(|| chunk.get_str("Status"))
+        .unwrap_or("?")
+}
+
 fn load(world_region_dir: &Path, cx: i32, cz: i32) -> Result<Option<Compound>> {
     let region = Region::load(world_region_dir, RegionPos::of_chunk(cx, cz))?;
     region
@@ -122,8 +130,8 @@ pub fn compare(a_dir: &Path, b_dir: &Path, from: (i32, i32), to: (i32, i32), ver
             } else {
                 println!(
                     "chunk {cx},{cz}: {diff} differing blocks (status {} vs {})",
-                    a.get_str("Status").unwrap_or("?"),
-                    b.get_str("Status").unwrap_or("?")
+                    status(&a),
+                    status(&b)
                 );
                 for s in samples {
                     println!("{s}");

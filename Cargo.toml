@@ -6,7 +6,7 @@ members = [
 default-members = ["crates/chunker"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.90"
 license = "MIT OR Apache-2.0"
@@ -15,10 +15,10 @@ publish = false
 
 [workspace.dependencies]
 # the generation library, from crates.io (github.com/mochensky/chunker-worldgen)
-chunker-nbt = "0.2.1"
-chunker-anvil = "0.2.1"
-chunker-data = "0.2.1"
-chunker-worldgen = "0.2.1"
+chunker-nbt = "0.3.1"
+chunker-anvil = "0.3.1"
+chunker-data = "0.3.1"
+chunker-worldgen = "0.3.1"
 
 # external
 anyhow = "1"

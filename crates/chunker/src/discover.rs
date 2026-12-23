@@ -66,16 +66,19 @@ fn read_level(dir: &Path) -> Option<(String, Option<String>, i32, i64)> {
     ))
 }
 
+/// The folder with `level.dat` of a server or world folder.
+pub fn level_dir(path: &Path) -> PathBuf {
+    if path.join("server.properties").is_file() {
+        path.join(server_level_name(path))
+    } else {
+        path.to_path_buf()
+    }
+}
+
 /// Describes `path` if it is a server folder or a world folder.
 pub fn probe(path: &Path) -> Option<WorldCandidate> {
-    let (kind, level_dir) = if path.join("server.properties").is_file() {
-        ("server", path.join(server_level_name(path)))
-    } else if path.join("level.dat").is_file() {
-        ("world", path.to_path_buf())
-    } else {
-        return None;
-    };
-    let level = read_level(&level_dir);
+    let kind = kind_of(path)?;
+    let level = read_level(&level_dir(path));
     let fallback_name = path
         .file_name()
         .map(|n| n.to_string_lossy().into_owned())

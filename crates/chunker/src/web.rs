@@ -17,11 +17,12 @@ use axum::middleware::{self, Next};
 use axum::response::sse::{Event, KeepAlive, Sse};
 use axum::response::{IntoResponse, Json, Response};
 use axum::routing::{get, post};
-use chunker_data::Identifier;
+use chunker_data::{Identifier, McVersion};
 use chunker_worldgen::job::JobSpec;
 use chunker_worldgen::{World, WorldOptions};
 
 use crate::discover;
+use crate::structures::{self, OpenWorld};
 use futures_util::stream::Stream;
 use serde::Deserialize;
 use serde_json::json;
@@ -32,7 +33,7 @@ const STYLE_CSS: &str = include_str!("../web/style.css");
 
 /// The world being worked on; the web UI can switch it while no task runs.
 pub struct WorldSlot {
-    engine: RwLock<Option<Arc<World>>>,
+    open: RwLock<Option<OpenWorld>>,
     /// Bumped on every switch so open pages notice and reload.
     generation: AtomicU64,
     /// Template for opening worlds (jar, cache, download policy); `path` is replaced.
@@ -40,16 +41,31 @@ pub struct WorldSlot {
 }
 
 impl WorldSlot {
-    pub fn new(engine: Option<Arc<World>>, options: WorldOptions) -> Arc<Self> {
+    pub fn new(open: Option<OpenWorld>, options: WorldOptions) -> Arc<Self> {
         Arc::new(Self {
-            engine: RwLock::new(engine),
+            open: RwLock::new(open),
             generation: AtomicU64::new(1),
             options,
         })
     }
 
     fn current(&self) -> Option<Arc<World>> {
-        self.engine.read().clone()
+        self.open.read().as_ref().map(|o| o.world.clone())
+    }
+
+    /// Puts another world in place of the open one.
+    fn replace(&self, open: OpenWorld) {
+        let previous = self.open.write().replace(open);
+        if let Some(OpenWorld { world: previous, .. }) = previous {
+            // A paused task keeps its job file and can be resumed when the world is opened again.
+            if let Some(job) = previous.job()
+                && job.is_active()
+            {
+                job.cancel_for_switch();
+            }
+            previous.wait();
+        }
+        self.generation.fetch_add(1, Ordering::SeqCst);
     }
 }
 
@@ -169,9 +185,11 @@ pub async fn serve(
         None => tracing::warn!("web UI without authentication: http://{shown_host}:{port}/"),
     }
     if host == "0.0.0.0" {
-        tracing::info!(
-            "listening on all interfaces; use the token above (or --host 127.0.0.1) to restrict access"
-        );
+        if let Some(ip) = outgoing_ip() {
+            let query = token.as_ref().map(|t| format!("?token={t}")).unwrap_or_default();
+            tracing::info!("from other devices: http://{ip}:{port}/{query}");
+        }
+        tracing::info!("keep the link private; --host 127.0.0.1 allows access from this machine only");
     }
     axum::serve(listener, app)
         .with_graceful_shutdown(async {
@@ -179,6 +197,14 @@ pub async fn serve(
         })
         .await?;
     Ok(())
+}
+
+/// The address this machine reaches the internet from; connecting a UDP socket sends nothing. On a VPS
+/// it is the public address, behind a router the one in the local network.
+fn outgoing_ip() -> Option<std::net::IpAddr> {
+    let socket = std::net::UdpSocket::bind("0.0.0.0:0").ok()?;
+    socket.connect("1.1.1.1:80").ok()?;
+    Some(socket.local_addr().ok()?.ip())
 }
 
 /// The token of a request: from the URL first (a login link must win over a stale cookie of an
@@ -233,7 +259,10 @@ fn err(e: anyhow::Error) -> Response {
 }
 
 async fn world(State(s): State<AppState>) -> Response {
-    let engine = engine!(s);
+    let Some(open) = s.slot.open.read().clone() else {
+        return no_world();
+    };
+    let engine = open.world.clone();
     let generation = s.slot.generation.load(Ordering::SeqCst);
     let result = tokio::task::spawn_blocking(move || {
         let palette = engine.biome_palette();
@@ -249,6 +278,9 @@ async fn world(State(s): State<AppState>) -> Response {
         v["biomes"] = json!(biomes);
         v["threads"] = json!(std::thread::available_parallelism().map_or(1, |n| n.get()));
         v["generation"] = json!(generation);
+        v["app_version"] = json!(env!("CARGO_PKG_VERSION"));
+        v["structures"] = json!(structures::to_choice(&open.structures));
+        v["structure_sets"] = json!(open.sets[..]);
         v
     })
     .await;
@@ -263,10 +295,44 @@ async fn job(State(s): State<AppState>) -> Response {
     Json(json!({ "job": engine.job_snapshot() })).into_response()
 }
 
-async fn start_job(State(s): State<AppState>, Json(spec): Json<JobSpec>) -> Response {
-    let engine = engine!(s);
-    match tokio::task::spawn_blocking(move || engine.start(spec)).await {
-        Ok(Ok(j)) => Json(json!({ "job": j.snapshot() })).into_response(),
+/// Starts a task: a `JobSpec` and optionally `structures` (`null` for all, else a list of ids).
+async fn start_job(State(s): State<AppState>, Json(mut body): Json<serde_json::Value>) -> Response {
+    let choice = body
+        .as_object_mut()
+        .and_then(|o| o.remove("structures"))
+        .unwrap_or_default();
+    let slot = s.slot.clone();
+    let result = tokio::task::spawn_blocking(move || -> Result<_> {
+        let spec: JobSpec = serde_json::from_value(body).context("bad task")?;
+        let filter = structures::from_choice(serde_json::from_value(choice).context("bad structures")?)?;
+        let open = slot.open.read().clone().context("no world is open")?;
+        if open.structures == filter {
+            return open.start(spec);
+        }
+        // Other structures need the world opened anew; it replaces the open one only if the task starts.
+        if open.world.job().is_some_and(|j| j.is_active()) {
+            anyhow::bail!("a task is already active; finish or cancel it first");
+        }
+        let path = {
+            let files = open.world.files.lock();
+            files.server_dir.clone().unwrap_or_else(|| files.dir.clone())
+        };
+        let options = WorldOptions {
+            path,
+            ..slot.options.clone()
+        };
+        let reopened = OpenWorld::open(options, Some(filter))?;
+        let job = reopened.start(spec)?;
+        slot.replace(reopened);
+        Ok(job)
+    })
+    .await;
+    match result {
+        Ok(Ok(j)) => Json(json!({
+            "job": j.snapshot(),
+            "generation": s.slot.generation.load(Ordering::SeqCst),
+        }))
+        .into_response(),
         Ok(Err(e)) => err(e),
         Err(e) => err(e.into()),
     }
@@ -377,18 +443,7 @@ async fn open_world(State(s): State<AppState>, Json(q): Json<OpenQuery>) -> Resp
             path: PathBuf::from(q.path.trim()),
             ..slot.options.clone()
         };
-        let engine = World::open(options)?;
-        let previous = slot.engine.write().replace(engine);
-        if let Some(previous) = previous {
-            // A paused task keeps its job file and can be resumed when the world is opened again.
-            if let Some(job) = previous.job()
-                && job.is_active()
-            {
-                job.cancel_for_switch();
-            }
-            previous.wait();
-        }
-        slot.generation.fetch_add(1, Ordering::SeqCst);
+        slot.replace(OpenWorld::open(options, None)?);
         Ok(())
     })
     .await;
@@ -409,7 +464,8 @@ async fn worlds(State(s): State<AppState>) -> Response {
         let extra: Vec<PathBuf> = current.iter().cloned().collect();
         let found = discover::discover(&extra);
         let current = current.and_then(|p| discover::probe(&p)).map(|c| c.path);
-        json!({ "current": current, "worlds": found })
+        let versions: Vec<&str> = McVersion::ALL.iter().map(|v| v.id()).collect();
+        json!({ "current": current, "worlds": found, "versions": versions })
     })
     .await;
     match result {
