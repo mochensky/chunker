@@ -30,7 +30,8 @@ jobs:
             target: aarch64-unknown-linux-musl
             binary: chunker
             asset: chunker-linux-arm64
-          - os: macos-latest
+          # Cross-compiled: the arm64 runners can be out of capacity for a long time.
+          - os: macos-15-intel
             target: aarch64-apple-darwin
             binary: chunker
             asset: chunker-macos-arm64
