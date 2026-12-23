@@ -217,9 +217,9 @@ dependencies = [
 
 [[package]]
 name = "chunker-anvil"
-version = "0.3.1"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b49a9f3bdbd809045ecc730b2d20d371d72bd9e55deff6d058fbfcafcf199c50"
+checksum = "ecd3c37dda469518d4862caae347b4422ba1ac5d1b3c31a643012a00a097cece"
 dependencies = [
  "chunker-nbt",
  "flate2",
@@ -228,9 +228,9 @@ dependencies = [
 
 [[package]]
 name = "chunker-data"
-version = "0.3.1"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e4c59224f416a9458231adcafc55989aae5cea870e3749e4cb0b081387d065d"
+checksum = "85118584759abce47f3ac21bfef1f23b8bcb19d01232b4e166e76a38288b7bae"
 dependencies = [
  "anyhow",
  "chunker-nbt",
@@ -247,9 +247,9 @@ dependencies = [
 
 [[package]]
 name = "chunker-nbt"
-version = "0.3.1"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6a5ae29fa69567217cd4897363a68f5cac2c0c287af328837deec6490f479df"
+checksum = "32de5f48a1c7ea2913a13195df8d5a9f3b7585ac01a8beb624930a5ff78a35ae"
 dependencies = [
  "flate2",
  "thiserror",
@@ -257,15 +257,16 @@ dependencies = [
 
 [[package]]
 name = "chunker-worldgen"
-version = "0.3.1"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7da88fe63218fc826ea5aee7f065ce880519cdd81210ae02a3da55326fcab3a7"
+checksum = "27dfd8536450788b6bbea8239b8c06813997750ae6bae3be132b140efb8d3cba"
 dependencies = [
  "anyhow",
  "chunker-anvil",
  "chunker-data",
  "chunker-nbt",
  "flate2",
+ "libc",
  "lz4_flex",
  "md-5",
  "parking_lot",
