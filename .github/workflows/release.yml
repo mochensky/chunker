@@ -122,6 +122,8 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: build
+          # Not the build record that the Docker job uploads.
+          pattern: chunker-*
           merge-multiple: true
 
       - name: Create GitHub Release
