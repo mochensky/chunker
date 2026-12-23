@@ -1,0 +1,10 @@
+services:
+  chunker:
+    image: ghcr.io/mochensky/chunker:latest
+    container_name: chunker
+    ports:
+      - "8730:8730"
+    volumes:
+      # Your server folder (with server.properties) goes to the left of the colon.
+      - /opt/minecraft:/server
+      - ./data:/data

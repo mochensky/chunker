@@ -12,3 +12,5 @@
 *.jar binary
 *.zst binary
 *.nbt binary
+*.dat binary
+*.sh text eol=lf

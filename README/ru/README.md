@@ -16,6 +16,7 @@
   - [Командная строка](#командная-строка)
   - [Токен доступа](#токен-доступа)
   - [VPS / сервер (systemd)](#vps--сервер-systemd)
+  - [Docker](#docker)
 - **Справка**
   - [Производительность](#производительность)
   - [Как это работает](#как-это-работает)
@@ -80,7 +81,11 @@
 
 Сборки для Linux используют musl. Выберите файл под архитектуру процессора.
 
-### Вариант 2: Собрать из исходников
+### Вариант 2: Docker
+
+Образ `ghcr.io/mochensky/chunker`, см. [Docker](#docker).
+
+### Вариант 3: Собрать из исходников
 
 ```bash
 git clone https://github.com/mochensky/chunker
@@ -295,6 +300,78 @@ sudo journalctl -u chunker -f
 
 Перед запуском сервера Minecraft остановите chunker: `sudo systemctl stop chunker`.
 
+## Docker
+
+Готовый образ публикуется в `ghcr.io/mochensky/chunker` с каждым релизом (для `amd64` и `arm64`). Внутри та же программа, что и в релизах. Образ удобен, если сервер Minecraft тоже работает в Docker, например в Pterodactyl или `itzg/minecraft-server`.
+
+### 1. Скачайте `docker-compose.yml`
+
+```bash
+mkdir chunker && cd chunker
+curl -O https://raw.githubusercontent.com/mochensky/chunker/main/docker-compose.yml
+```
+
+### 2. Укажите папку сервера
+
+```yaml
+services:
+  chunker:
+    image: ghcr.io/mochensky/chunker:latest
+    container_name: chunker
+    ports:
+      - "8730:8730"
+    volumes:
+      - /opt/minecraft:/server
+      - ./data:/data
+```
+
+Замените `/opt/minecraft` на папку вашего сервера, в которой лежит `server.properties`. Токен доступа и скачанный jar сервера хранятся в папке `data/` рядом с `docker-compose.yml`.
+
+chunker работает от имени владельца папки сервера, поэтому сервер сможет изменять новые чанки.
+
+### 3. Остановите сервер Minecraft и запустите chunker
+
+```bash
+docker compose up -d
+docker compose logs
+```
+
+Откройте ссылку из лога, подставив в неё IP-адрес вашего сервера:
+
+```
+INFO chunker::web: from other devices: http://<IP of this server>:8730/?token=3f9c1a...
+```
+
+> [!WARNING]
+> Docker открывает порт в обход файрвола `ufw`. Чтобы оставить доступ только через SSH-туннель, напишите в `ports` `"127.0.0.1:8730:8730"`.
+
+### Команды
+
+```bash
+# Генерация из командной строки, без веб-интерфейса
+docker compose run --rm chunker generate --radius 1024
+
+# Остановить перед запуском сервера Minecraft
+docker compose down
+
+# Обновить до последней версии
+docker compose pull
+```
+
+### Сборка образа из исходников
+
+На Linux x86-64 с установленным musl (пакет `musl-tools` в Debian и Ubuntu):
+
+```bash
+rustup target add x86_64-unknown-linux-musl
+CC_x86_64_unknown_linux_musl=musl-gcc cargo build --release --locked --target x86_64-unknown-linux-musl
+mkdir -p build
+cp target/x86_64-unknown-linux-musl/release/chunker build/chunker-linux-amd64
+docker build -t chunker .
+```
+
+И замените в `docker-compose.yml` строку `image: ghcr.io/mochensky/chunker:latest` на `image: chunker`.
+
 ## Производительность
 
 ### chunker и Chunky
@@ -367,7 +444,10 @@ sudo journalctl -u chunker -f
 │       │   ├── index.html   - разметка интерфейса
 │       │   └── style.css    - стили
 │       └── Cargo.toml
+├── docker/entrypoint.sh     - запуск контейнера
 ├── README/assets/           - скриншоты
 ├── .github/workflows/       - проверки и сборка релизов
+├── Dockerfile
+├── docker-compose.yml
 └── Cargo.toml
 ```

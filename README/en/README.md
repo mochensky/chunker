@@ -16,6 +16,7 @@ A pre-generator of [Minecraft: Java Edition](https://www.minecraft.net) worlds. 
   - [Command line](#command-line)
   - [Access token](#access-token)
   - [VPS / server (systemd)](#vps--server-systemd)
+  - [Docker](#docker)
 - **Reference**
   - [Performance](#performance)
   - [How it works](#how-it-works)
@@ -80,7 +81,11 @@ Go to the [releases page](https://github.com/mochensky/chunker/releases/latest) 
 
 The Linux builds use musl. Choose the binary that matches your CPU architecture.
 
-### Option 2: Build from source
+### Option 2: Docker
+
+The image `ghcr.io/mochensky/chunker`, see [Docker](#docker).
+
+### Option 3: Build from source
 
 ```bash
 git clone https://github.com/mochensky/chunker
@@ -295,6 +300,78 @@ sudo journalctl -u chunker -f
 
 Stop it with `sudo systemctl stop chunker` before you start the Minecraft server.
 
+## Docker
+
+A ready-made image is published to `ghcr.io/mochensky/chunker` with every release (for `amd64` and `arm64`). It is the same program as in the releases. Useful if your Minecraft server runs in Docker too, for example in Pterodactyl or `itzg/minecraft-server`.
+
+### 1. Download `docker-compose.yml`
+
+```bash
+mkdir chunker && cd chunker
+curl -O https://raw.githubusercontent.com/mochensky/chunker/main/docker-compose.yml
+```
+
+### 2. Set the server folder
+
+```yaml
+services:
+  chunker:
+    image: ghcr.io/mochensky/chunker:latest
+    container_name: chunker
+    ports:
+      - "8730:8730"
+    volumes:
+      - /opt/minecraft:/server
+      - ./data:/data
+```
+
+Replace `/opt/minecraft` with your server folder, the one with `server.properties`. The access token and the downloaded server jar are stored in `data/` next to `docker-compose.yml`.
+
+chunker works as the owner of the server folder, so the server can change the new chunks.
+
+### 3. Stop the Minecraft server and start chunker
+
+```bash
+docker compose up -d
+docker compose logs
+```
+
+Open the link from the log and put the IP address of your server into it:
+
+```
+INFO chunker::web: from other devices: http://<IP of this server>:8730/?token=3f9c1a...
+```
+
+> [!WARNING]
+> Docker opens the port past the `ufw` firewall. To allow access only through an SSH tunnel, write `"127.0.0.1:8730:8730"` in `ports`.
+
+### Commands
+
+```bash
+# Generate from the command line, without the web interface
+docker compose run --rm chunker generate --radius 1024
+
+# Stop, before you start the Minecraft server
+docker compose down
+
+# Update to the latest version
+docker compose pull
+```
+
+### Building the image from source
+
+On Linux x86-64, with the musl toolchain (`musl-tools` on Debian and Ubuntu):
+
+```bash
+rustup target add x86_64-unknown-linux-musl
+CC_x86_64_unknown_linux_musl=musl-gcc cargo build --release --locked --target x86_64-unknown-linux-musl
+mkdir -p build
+cp target/x86_64-unknown-linux-musl/release/chunker build/chunker-linux-amd64
+docker build -t chunker .
+```
+
+Then replace `image: ghcr.io/mochensky/chunker:latest` with `image: chunker` in `docker-compose.yml`.
+
 ## Performance
 
 ### chunker vs. Chunky
@@ -367,7 +444,10 @@ Terrain of the same 400 Overworld chunks. The Java oracle calls the vanilla serv
 │       │   ├── index.html   - interface markup
 │       │   └── style.css    - styles
 │       └── Cargo.toml
+├── docker/entrypoint.sh     - start of the container
 ├── README/assets/           - screenshots
 ├── .github/workflows/       - CI and release builds
+├── Dockerfile
+├── docker-compose.yml
 └── Cargo.toml
 ```

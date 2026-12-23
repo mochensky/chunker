@@ -1,5 +1,6 @@
 # Rust build output
 /target/
+/build/
 **/*.rs.bk
 
 # Local run directories / test worlds

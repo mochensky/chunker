@@ -1,0 +1,3 @@
+*
+!build/chunker-linux-*
+!docker/entrypoint.sh

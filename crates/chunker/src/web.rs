@@ -1,7 +1,8 @@
 //! Web interface: embedded static UI + JSON API + server-sent progress events.
 
 use std::convert::Infallible;
-use std::path::PathBuf;
+use std::net::IpAddr;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
@@ -109,7 +110,7 @@ macro_rules! engine {
     };
 }
 
-fn load_or_create_token(cache_dir: &std::path::Path) -> Result<String> {
+fn load_or_create_token(cache_dir: &Path) -> Result<String> {
     let path: PathBuf = cache_dir.join("token");
     if let Ok(t) = std::fs::read_to_string(&path) {
         let t = t.trim().to_owned();
@@ -187,7 +188,15 @@ pub async fn serve(
     if host == "0.0.0.0" {
         if let Some(ip) = outgoing_ip() {
             let query = token.as_ref().map(|t| format!("?token={t}")).unwrap_or_default();
-            tracing::info!("from other devices: http://{ip}:{port}/{query}");
+            // Inside a container it is an address of Docker's own network, useless to other devices.
+            let container = ["/.dockerenv", "/run/.containerenv"]
+                .iter()
+                .any(|f| Path::new(f).exists());
+            let address = match ip {
+                IpAddr::V4(v4) if container && v4.is_private() => "<IP of this server>".to_owned(),
+                _ => ip.to_string(),
+            };
+            tracing::info!("from other devices: http://{address}:{port}/{query}");
         }
         tracing::info!("keep the link private; --host 127.0.0.1 allows access from this machine only");
     }
@@ -201,7 +210,7 @@ pub async fn serve(
 
 /// The address this machine reaches the internet from; connecting a UDP socket sends nothing. On a VPS
 /// it is the public address, behind a router the one in the local network.
-fn outgoing_ip() -> Option<std::net::IpAddr> {
+fn outgoing_ip() -> Option<IpAddr> {
     let socket = std::net::UdpSocket::bind("0.0.0.0:0").ok()?;
     socket.connect("1.1.1.1:80").ok()?;
     Some(socket.local_addr().ok()?.ip())

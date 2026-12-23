@@ -35,7 +35,7 @@ Pre-generates [Minecraft: Java Edition](https://www.minecraft.net) worlds withou
 - opens worlds of the vanilla server, of Paper and of single-player games;
 - takes into account the seeds from `spigot.yml` and the Paper settings and the worlds created by plugins;
 - locks the world like the server does and refuses to write while the server is running;
-- a single file for Windows, Linux and macOS, everything is also available from the command line.
+- a single file for Windows, Linux and macOS or a Docker image, everything is also available from the command line.
 
 ## Supported versions
 
@@ -47,7 +47,7 @@ Pre-generates [Minecraft: Java Edition](https://www.minecraft.net) worlds withou
 
 ## Quick start
 
-Ready-made builds for Windows, Linux and macOS are on the [releases](https://github.com/mochensky/chunker/releases/latest) page.
+Ready-made builds for Windows, Linux and macOS are on the [releases](https://github.com/mochensky/chunker/releases/latest) page. There is also a [Docker image](README/en/README.md#docker).
 
 Or build the project yourself:
 
