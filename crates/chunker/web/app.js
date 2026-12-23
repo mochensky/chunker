@@ -4,55 +4,64 @@
 // i18n
 
 const I18N = {
+  // The texts of index.html are the English strings of their keys.
   en: {
     dim_overworld: "Overworld", dim_the_nether: "Nether", dim_the_end: "The End",
-    server_free: "Server stopped", server_busy: "Server running",
-    state_idle: "idle", state_running: "running", state_paused: "paused", state_cancelling: "cancelling",
-    state_cancelled: "cancelled", state_finished: "finished", state_failed: "failed",
-    time_at: "at {rate}/s", copied: "Seed copied", all_threads: "all ({n})", no_job: "No task yet",
-    content_hint_full: "Terrain, structures with their mobs, trees, ores and the rest of the features, like a vanilla world. " +
-      "The server only adds light and the first animals when the chunks load.",
-    content_hint_terrain: "About a third faster. The server generates structures, trees and ores itself the first " +
-      "time each chunk loads, so it works harder while players explore the pre-generated area.",
-    region: "region", chunk: "chunk", unknown_biome: "—", none: "none",
-    kind_server: "server", kind_world: "world", not_supported: "{v} — not supported yet",
-    no_level: "world not created yet", nothing_found: "Nothing found nearby. Browse to the server or world folder below.",
-    opening: "Opening…", opening_hint: "Loading the world (the first time the server jar may be downloaded)…",
-    last_played: "played {d}", empty_dir: "No sub-folders",
+    state_running: "Generating", state_paused: "Paused", state_cancelling: "Cancelling…",
+    state_cancelled: "Cancelled", state_finished: "Done", state_failed: "Failed",
+    chunks_one: "chunk", chunks_other: "chunks",
+    copied: "Seed copied", all_threads: "all {n}",
+    content_hint_terrain: "About a third faster. The server adds structures, trees and ores itself when the chunks first load.",
+    chunk: "chunk", unknown_biome: "—",
+    kind_server: "server", kind_world: "world", not_supported: "{v} is not supported",
+    no_level: "not created yet", nothing_found: "No worlds found nearby. Choose the folder below.",
+    searching: "Looking for worlds…", opening: "Opening…",
+    opening_hint: "Opening the world. The first time, the server jar may have to be downloaded.",
+    last_played: "played {d}", empty_dir: "No folders here",
+    supported_versions: "Worlds of Minecraft {v}", blocks_short: "blocks",
+    structures_hint_some: "The others never appear in these chunks, not even later.",
+    structures_hint_none: "Structures never appear in these chunks, not even later.",
+    structures_hint_off: "Structures are turned off in the settings of this world.",
+    structures_pick_one: "Choose at least one structure", what_radius: "radius {r}",
+    what_terrain: "terrain only", what_no_structures: "no structures", what_structures: "only {v}",
+    other_biomes: "and {n} more",
   },
   ru: {
     login_hint: "Введите токен доступа из консоли сервера.", login: "Войти",
-    seed: "Сид", packs: "Датапаки", folder: "Папка",
-    server_busy_note: "Сервер Minecraft запущен. Остановите его перед генерацией — chunker пишет файлы регионов напрямую.",
-    new_job: "Новая задача", dimension: "Измерение", center: "Центр", radius: "Радиус", blocks: "блоков",
-    shape: "Форма", square: "Квадрат", circle: "Круг", rectangle: "Прямоугольник", size: "Размер", advanced: "Дополнительно", threads: "Потоки",
-    skip_existing: "Пропускать уже существующие чанки", chunks: "чанков", on_disk: "на диске", time: "время",
-    content: "Что генерировать", content_full: "Всё", content_terrain: "Только рельеф",
-    content_hint_full: "Рельеф, структуры с мобами, деревья, руды и остальные фичи — как в ванильном мире. " +
-      "Серверу при загрузке чанков остаётся только свет и первые животные.",
-    content_hint_terrain: "Примерно на треть быстрее. Структуры, деревья и руды сервер сгенерирует сам при первой " +
-      "загрузке каждого чанка — пока игроки исследуют пре-генерированную зону, нагрузка на него будет выше.",
-    start: "Начать генерацию", map_hint: "Кликните по карте, чтобы поставить центр; тяните контур, чтобы изменить размер. Shift + перетаскивание рисует прямоугольник.",
-    progress: "Прогресс", cps: "чанков/с", eta: "осталось", elapsed: "прошло", generated: "Создано",
-    skipped: "Пропущено", regions: "Регионы", pause: "Пауза", resume: "Продолжить", cancel: "Отменить",
-    experimental: "Рельеф, структуры, фичи и мобы структур генерируются бит-в-бит как в ванилле. Свет и первых животных " +
-      "сервер добавит при загрузке чанков.",
+    seed: "Сид", folder: "Папка", dimension: "Измерение", copy: "Скопировать", packs: "Датапаки", change: "Сменить",
+    server_busy_note: "Сервер Minecraft запущен. Остановите его перед генерацией: chunker пишет прямо в файлы мира.",
+    new_job: "Новая задача", center: "Центр", to_origin: "Поставить 0, 0", radius: "Радиус, блоков", size: "Размер, блоков",
+    shape: "Форма", square: "Квадрат", circle: "Круг", rectangle: "Прямоугольник", advanced: "Ещё настройки", threads: "Потоки",
+    skip_existing: "Не трогать уже существующие чанки",
+    content: "Содержимое", content_full: "Всё", content_terrain: "Только рельеф",
+    content_hint_terrain: "Примерно на треть быстрее. Структуры, деревья и руды сервер добавит сам, когда чанки впервые загрузятся.",
+    structures: "Структуры", structures_all: "Все", structures_some: "Выбрать", structures_none: "Без них",
+    structures_hint_some: "Остальные в этих чанках не появятся, даже потом.",
+    structures_hint_none: "Структуры в этих чанках не появятся, даже потом.",
+    structures_hint_off: "Структуры выключены в настройках этого мира.",
+    structures_pick_one: "Выберите хотя бы одну структуру",
+    start: "Начать генерацию", map_hint: "Клик ставит центр, контур можно тянуть",
+    chunks_one: "чанк", chunks_few: "чанка", chunks_many: "чанков", chunks_other: "чанка",
+    progress_title: "Прогресс", cps: "чанков/с", eta: "осталось", elapsed: "прошло", on_disk: "на диске", time: "время",
+    done_note: "Все чанки сохранены. Можно запускать сервер.",
+    pause: "Пауза", resume: "Продолжить", cancel: "Отменить",
     layer_surface: "Рельеф", layer_biome: "Биомы",
-    confirm_title: "Начать генерацию?", confirm_text: "Убедитесь, что сервер Minecraft остановлен: chunker пишет файлы регионов напрямую.",
-    back: "Назад",
+    zoom_in: "Приблизить", zoom_out: "Отдалить", zoom_fit: "Показать выбранную область", zoom_world: "Показать все готовые чанки",
+    confirm_title: "Сервер остановлен?", confirm_text: "chunker пишет прямо в файлы мира, поэтому сервер Minecraft не должен работать.",
+    confirm_overwrite: "Существующие чанки в этой области будут перезаписаны вместе с постройками игроков.",
+    confirm_start: "Начать", back: "Назад",
     dim_overworld: "Верхний мир", dim_the_nether: "Незер", dim_the_end: "Энд",
-    server_free: "Сервер остановлен", server_busy: "Сервер запущен",
-    state_idle: "нет задачи", state_running: "идёт", state_paused: "пауза", state_cancelling: "отмена…",
-    state_cancelled: "отменено", state_finished: "готово", state_failed: "ошибка",
-    time_at: "при {rate}/с", copied: "Сид скопирован", all_threads: "все ({n})", no_job: "Задач ещё не было",
-    region: "регион", chunk: "чанк", unknown_biome: "—", none: "нет",
-    pick_title: "Выберите мир", pick_text: "Укажите папку сервера или мира на этом компьютере. Версия игры определяется по level.dat.",
-    pick_found: "Найдено", pick_browse: "Обзор", searching: "Поиск…", go: "Перейти", open_folder: "Открыть эту папку",
-    change: "Сменить",
-    kind_server: "сервер", kind_world: "мир", not_supported: "{v} — пока не поддерживается",
-    no_level: "мир ещё не создан", nothing_found: "Рядом ничего не найдено. Укажите папку сервера или мира ниже.",
-    opening: "Открываю…", opening_hint: "Загружаю мир (в первый раз может скачиваться jar сервера)…",
-    last_played: "игра {d}", empty_dir: "Нет вложенных папок",
+    state_running: "Генерация", state_paused: "Пауза", state_cancelling: "Отмена…",
+    state_cancelled: "Отменено", state_finished: "Готово", state_failed: "Ошибка",
+    copied: "Сид скопирован", all_threads: "все {n}", chunk: "чанк", unknown_biome: "—",
+    pick_title: "Выберите мир", pick_browse: "Другая папка", go: "Перейти", open_folder: "Открыть эту папку",
+    searching: "Ищу миры…", supported_versions: "Миры Minecraft {v}", blocks_short: "бл.",
+    kind_server: "сервер", kind_world: "мир", not_supported: "{v} не поддерживается",
+    no_level: "ещё не создан", nothing_found: "Рядом миров не нашлось. Укажите папку ниже.",
+    opening: "Открываю…", opening_hint: "Открываю мир. В первый раз может понадобиться скачать jar сервера.",
+    last_played: "игра {d}", empty_dir: "Здесь нет папок",
+    what_radius: "радиус {r}", what_terrain: "только рельеф", what_no_structures: "без структур", what_structures: "только {v}",
+    other_biomes: "и ещё {n}",
   },
 };
 
@@ -64,7 +73,7 @@ const BIOMES_RU = {
   desert: "Пустыня", dripstone_caves: "Карстовые пещеры", end_barrens: "Пустоши Энда", end_highlands: "Высокогорья Энда",
   end_midlands: "Равнины Энда", eroded_badlands: "Выветренные пустоши", flower_forest: "Цветочный лес", forest: "Лес",
   frozen_ocean: "Замёрзший океан", frozen_peaks: "Ледяные пики", frozen_river: "Замёрзшая река", grove: "Роща",
-  ice_spikes: "Ледяные шипы", jagged_peaks: "Зубчатые пики", jungle: "Джунгли", lukewarm_ocean: "Умеренно тёплый океан",
+  ice_caves: "Ледяные пещеры", ice_spikes: "Ледяные шипы", jagged_peaks: "Зубчатые пики", jungle: "Джунгли", lukewarm_ocean: "Умеренно тёплый океан",
   lush_caves: "Пышные пещеры", mangrove_swamp: "Мангровое болото", meadow: "Луг", mushroom_fields: "Грибные поля",
   nether_wastes: "Пустоши Незера", ocean: "Океан", old_growth_birch_forest: "Древний берёзовый лес",
   old_growth_pine_taiga: "Древняя сосновая тайга", old_growth_spruce_taiga: "Древняя еловая тайга", pale_garden: "Бледный сад",
@@ -76,6 +85,22 @@ const BIOMES_RU = {
   warm_ocean: "Тёплый океан", warped_forest: "Искажённый лес", windswept_forest: "Обдуваемый лес",
   windswept_gravelly_hills: "Обдуваемые гравийные холмы", windswept_hills: "Обдуваемые холмы", windswept_savanna: "Обдуваемая саванна",
   wooded_badlands: "Лесистые пустоши",
+};
+
+const STRUCTURES_RU = {
+  abandoned_camp: "Заброшенный лагерь", ancient_cities: "Древние города", buried_treasures: "Зарытые сокровища",
+  desert_pyramids: "Пирамиды в пустыне", end_cities: "Города Энда", igloos: "Иглу", jungle_temples: "Храмы в джунглях",
+  mineshafts: "Шахты", nether_complexes: "Крепости и бастионы", nether_fossils: "Окаменелости Незера",
+  ocean_monuments: "Подводные крепости", ocean_ruins: "Подводные руины", pillager_outposts: "Аванпосты разбойников",
+  ruined_portals: "Разрушенные порталы", shipwrecks: "Затонувшие корабли", strongholds: "Крепости с порталом Энда",
+  swamp_huts: "Хижины ведьм", trail_ruins: "Руины поселений", trial_chambers: "Залы испытаний", villages: "Деревни",
+  woodland_mansions: "Лесные особняки",
+};
+const STRUCTURES_EN = { nether_complexes: "Fortresses and bastions", swamp_huts: "Witch huts" };
+/** Vanilla structure sets outside the Overworld; the form lists only those of its dimension. */
+const STRUCTURE_DIMENSIONS = {
+  nether_complexes: ["the_nether"], nether_fossils: ["the_nether"], end_cities: ["the_end"],
+  ruined_portals: ["overworld", "the_nether"],
 };
 
 const $ = (id) => document.getElementById(id);
@@ -99,13 +124,13 @@ function applyI18n() {
     if (!(k in englishDefaults)) englishDefaults[k] = el.textContent.trim();
     el.textContent = t(k);
   });
-  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-    const k = el.dataset.i18nHtml;
-    if (!(k in englishDefaults)) englishDefaults[k] = el.innerHTML.trim();
-    el.innerHTML = t(k);
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+    const k = el.dataset.i18nTitle;
+    if (!(k in englishDefaults)) englishDefaults[k] = el.title;
+    el.title = t(k);
   });
   document.documentElement.lang = lang;
-  $("lang-toggle").textContent = lang === "ru" ? "EN" : "RU";
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.lang === lang)));
 }
 
 function biomeName(id) {
@@ -116,6 +141,14 @@ function biomeName(id) {
   return ns === "minecraft" ? pretty : `${pretty} (${ns})`;
 }
 
+function structureName(id) {
+  const [ns, path] = id.split(":");
+  const known = ns === "minecraft" && (lang === "ru" ? STRUCTURES_RU : STRUCTURES_EN)[path];
+  if (known) return known;
+  const pretty = path.split(/[_/]/).join(" ");
+  return pretty.charAt(0).toUpperCase() + pretty.slice(1) + (ns === "minecraft" ? "" : ` (${ns})`);
+}
+
 function dimensionName(id) {
   const key = "dim_" + id.replace("minecraft:", "");
   const s = t(key);
@@ -124,22 +157,25 @@ function dimensionName(id) {
 
 const locale = () => (lang === "ru" ? "ru-RU" : "en-US");
 const fmtNum = (n) => Math.round(Number(n) || 0).toLocaleString(locale());
+/** "chunks" in the form that goes with the number. */
+const chunksWord = (n) => t("chunks_" + new Intl.PluralRules(lang).select(n));
 
 function fmtDuration(s) {
   if (s == null || !isFinite(s)) return "—";
   s = Math.max(0, Math.round(s));
+  const [ud, uh, um, us] = lang === "ru" ? [" д", " ч", " мин", " с"] : ["d", "h", "m", "s"];
   const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-  if (d) return `${d}d ${h}h`;
-  if (h) return `${h}h ${String(m).padStart(2, "0")}m`;
-  if (m) return `${m}m ${String(sec).padStart(2, "0")}s`;
-  return `${sec}s`;
+  if (d) return `${d}${ud} ${h}${uh}`;
+  if (h) return `${h}${uh} ${String(m).padStart(2, "0")}${um}`;
+  if (m) return `${m}${um} ${String(sec).padStart(2, "0")}${us}`;
+  return `${sec}${us}`;
 }
 
 function fmtBytes(b) {
-  const units = ["B", "KB", "MB", "GB", "TB"];
+  const units = lang === "ru" ? ["Б", "КБ", "МБ", "ГБ", "ТБ"] : ["B", "KB", "MB", "GB", "TB"];
   let i = 0;
   while (b >= 1024 && i < units.length - 1) { b /= 1024; i++; }
-  return `${b < 10 && i ? b.toFixed(1) : Math.round(b)} ${units[i]}`;
+  return `${b < 10 && i ? b.toLocaleString(locale(), { maximumFractionDigits: 1 }) : Math.round(b)} ${units[i]}`;
 }
 
 function fmtDistance(blocks) {
@@ -199,6 +235,8 @@ const state = {
   dimension: "minecraft:overworld",
   shape: "square",
   content: storage.get("chunker_content") === "terrain" ? "terrain" : "full",
+  structures: "all", // "all", "some" (the ones in `sets`) or "none"
+  sets: new Set(),
   layer: storage.get("chunker_layer") === "biome" ? "biome" : "surface",
   regions: new Map(), // "x,z" -> { count, version }
   completed: new Set(),
@@ -221,11 +259,14 @@ function setSeg(el, value) {
 function renderWorld(w) {
   state.world = w;
   $("mc-version").textContent = w.version;
-  $("w-name").textContent = w.level_name;
+  // A server is known by its folder; its level name is usually just "world".
+  $("w-name").textContent = w.server_dir?.split(/[\\/]/).filter(Boolean).pop() || w.level_name;
+  $("app-version").textContent = `chunker ${w.app_version}`;
   $("w-seed").textContent = w.seed;
-  $("w-dir").textContent = w.world_dir;
-  const packs = $("w-packs");
-  packs.replaceChildren(...w.data_packs.map((p) => Object.assign(document.createElement("span"), { textContent: p.replace(/^file\//, "") })));
+  $("w-dir").textContent = $("w-dir").title = w.world_dir;
+  const packs = w.data_packs.filter((p) => p !== "vanilla").map((p) => p.replace(/^file\//, ""));
+  $("w-packs-row").hidden = !packs.length;
+  $("w-packs").textContent = packs.join(", ");
   renderServerStatus();
   state.biomeByColor.clear();
   state.biomeColor.clear();
@@ -234,6 +275,9 @@ function renderWorld(w) {
     state.biomeColor.set(b.id, b.color);
   }
   const dims = $("f-dimension");
+  const order = ["minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"];
+  const place = (d) => (order.includes(d.id) ? order.indexOf(d.id) : order.length);
+  w.dimensions.sort((a, b) => place(a) - place(b));
   dims.replaceChildren(...w.dimensions.map((d) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -246,6 +290,7 @@ function renderWorld(w) {
   }));
   if (!w.dimensions.some((d) => d.id === state.dimension)) state.dimension = w.dimensions[0]?.id || state.dimension;
   setSeg(dims, state.dimension);
+  renderStructures();
   const threads = $("f-threads");
   threads.max = w.threads;
   if (!threads.dataset.touched) threads.value = w.threads;
@@ -255,8 +300,6 @@ function renderWorld(w) {
 function renderServerStatus() {
   const w = state.world;
   if (!w) return;
-  $("w-status").className = "status " + (w.in_use ? "busy" : "free");
-  $("w-status-text").textContent = t(w.in_use ? "server_busy" : "server_free");
   $("w-busy").hidden = !w.in_use;
   renderButtons();
 }
@@ -308,6 +351,62 @@ function formSpec() {
     threads: Number(threads.value) >= Number(threads.max) ? 0 : Number(threads.value),
     decorate: state.content !== "terrain",
   };
+}
+
+/** Whether a structure set can appear in the dimension of the form (sets of data packs always may). */
+function setInDimension(id) {
+  const [ns, path] = id.split(":");
+  const dimension = state.dimension.replace("minecraft:", "");
+  return ns !== "minecraft" || (STRUCTURE_DIMENSIONS[path] || ["overworld"]).includes(dimension) ||
+    !["overworld", "the_nether", "the_end"].includes(dimension);
+}
+
+const chosenSets = () => (state.world?.structure_sets || []).filter((id) => state.sets.has(id) && setInDimension(id));
+
+/** The `structures` field of a new task: null for all, else the ids. */
+function formStructures() {
+  if (state.structures === "all" || !state.world?.generate_structures) return null;
+  return state.structures === "none" ? [] : chosenSets();
+}
+
+/** Takes the choice of the open world (`null`, or a list of ids) into the form. */
+function setStructures(choice) {
+  state.structures = !choice ? "all" : choice.length ? "some" : "none";
+  if (choice?.length) state.sets = new Set(choice);
+}
+
+function renderStructures() {
+  const w = state.world;
+  const off = !w.generate_structures;
+  setSeg($("f-structures"), off ? "none" : state.structures);
+  const locked = off || jobActive();
+  $("f-structures").querySelectorAll("button").forEach((b) => (b.disabled = locked));
+  const list = $("f-sets");
+  list.hidden = off || state.structures !== "some";
+  list.replaceChildren(...w.structure_sets.filter(setInDimension).map((id) => {
+    const label = document.createElement("label");
+    label.className = "check";
+    const box = Object.assign(document.createElement("input"), { type: "checkbox", checked: state.sets.has(id) });
+    box.onchange = () => (box.checked ? state.sets.add(id) : state.sets.delete(id));
+    label.append(box, Object.assign(document.createElement("span"), { textContent: structureName(id) }));
+    return label;
+  }));
+  const hint = $("f-structures-hint");
+  const key = off ? "off" : state.structures;
+  hint.hidden = key === "all";
+  if (key !== "all") hint.textContent = t("structures_hint_" + key);
+}
+
+/** One line about a task: dimension, area and what is generated. */
+function describeJob(spec) {
+  const [ex, ez] = extents(spec);
+  const parts = [dimensionName(spec.dimension), t(spec.shape),
+    spec.shape === "rectangle" ? `${fmtNum(2 * ex)} × ${fmtNum(2 * ez)}` : t("what_radius", { r: fmtNum(ex) }),
+    `X ${spec.center_x} Z ${spec.center_z}`];
+  if (spec.decorate === false) parts.push(t("what_terrain"));
+  const chosen = state.world?.structures;
+  if (chosen) parts.push(chosen.length ? t("what_structures", { v: chosen.map(structureName).join(", ") }) : t("what_no_structures"));
+  return parts.join(", ");
 }
 
 function setForm(spec) {
@@ -382,19 +481,20 @@ function requestSizeEstimate(spec) {
 
 function renderContent() {
   setSeg($("f-content"), state.content);
-  $("f-content-hint").textContent = t(state.content === "terrain" ? "content_hint_terrain" : "content_hint_full");
+  $("f-content-hint").hidden = state.content !== "terrain";
+  $("f-content-hint").textContent = t("content_hint_terrain");
 }
 
 function renderEstimate() {
   const spec = formSpec();
   const n = countChunks(spec);
-  $("e-chunks").textContent = fmtNum(n);
   if (state.world && spec.radius > 0) requestSizeEstimate(spec);
+  $("e-chunks").textContent = fmtNum(n);
+  $("e-chunks-label").textContent = chunksWord(n);
   $("e-disk").textContent = sizeEstimate.bytes > 0 ? "~" + fmtBytes(n * sizeEstimate.bytes) : "…";
   const rate = state.lastRate[state.content];
   $("e-time").textContent = rate > 0 ? "~" + fmtDuration(n / rate) : "—";
-  $("e-time-label").textContent = rate > 0 ? t("time_at", { rate: fmtNum(rate) }) : t("time");
-  document.querySelectorAll("#f-presets button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.r) === spec.radius)));
+  document.querySelectorAll("#f-presets button").forEach((b) => b.setAttribute("aria-checked", String(Number(b.dataset.r) === spec.radius)));
   if (hover.x == null) renderReadout();
   draw();
 }
@@ -403,8 +503,9 @@ function renderButtons() {
   const job = state.job;
   const busy = state.world?.in_use;
   $("btn-start").disabled = jobActive() || !!busy;
-  $("btn-pause").disabled = !(job && job.state === "running");
-  $("btn-resume").disabled = !(job && job.state === "paused");
+  $("btn-pause").hidden = job?.state === "paused";
+  $("btn-pause").disabled = job?.state !== "running";
+  $("btn-resume").hidden = job?.state !== "paused";
   $("btn-cancel").disabled = !jobActive();
 }
 
@@ -413,20 +514,21 @@ function renderJob(job) {
   state.job = job;
   const s = job ? job.state : "idle";
   $("job").dataset.state = s;
-  const badge = $("j-state");
-  badge.dataset.state = s;
-  badge.textContent = t("state_" + s);
-  const done = job ? job.generated_chunks + job.skipped_chunks : 0;
+  $("job").hidden = !job;
+  $("j-what").textContent = jobActive(job) ? describeJob(job.spec) : "";
+  $("j-state").textContent = job ? t("state_" + s) : "";
+  // After a crash the chunks of unfinished regions are counted twice: as generated and as existing.
+  const done = job ? Math.min(job.total_chunks, job.generated_chunks + job.skipped_chunks) : 0;
   const pct = job && job.total_chunks ? Math.min(100, (done * 100) / job.total_chunks) : 0;
   $("j-bar").style.width = pct + "%";
   $("j-pct").textContent = (pct >= 100 || pct === 0 ? pct.toFixed(0) : pct.toFixed(pct < 10 ? 2 : 1)) + "%";
-  $("j-count").textContent = job ? `${fmtNum(done)} / ${fmtNum(job.total_chunks)}` : t("no_job");
-  $("j-rate").textContent = job && job.state === "running" ? fmtNum(job.chunks_per_second) : "0";
-  $("j-eta").textContent = job && job.state === "running" ? fmtDuration(job.eta_seconds) : "—";
-  $("j-elapsed").textContent = job ? fmtDuration(job.elapsed_seconds) : "—";
-  $("j-gen").textContent = fmtNum(job?.generated_chunks);
-  $("j-skip").textContent = fmtNum(job?.skipped_chunks);
-  $("j-regions").textContent = job ? `${fmtNum(job.completed_regions)} / ${fmtNum(job.total_regions)}` : "0 / 0";
+  const running = s === "running";
+  $("j-count").textContent = job ? `${fmtNum(done)} / ${fmtNum(job.total_chunks)}` : "";
+  $("j-rate").textContent = job && s !== "paused" ? fmtNum(job.chunks_per_second) : "—";
+  $("j-eta").textContent = running ? fmtDuration(job.eta_seconds) : "—";
+  $("j-elapsed").textContent = fmtDuration(job?.elapsed_seconds);
+  $("j-done").hidden = s !== "finished";
+  $("j-actions").hidden = !jobActive(job);
   const err = $("j-error");
   err.hidden = !job?.error;
   err.textContent = job?.error || "";
@@ -436,11 +538,13 @@ function renderJob(job) {
     storage.set("chunker_rate_" + mode, String(Math.round(job.chunks_per_second)));
   }
   if (job && jobActive(job) && (!prev || prev.spec !== job.spec)) setForm(job.spec);
-  // The form is read-only while a task is active (the dimension buttons stay usable to switch the map).
+  // The form is out of the way while a task is active (the dimension buttons still switch the map).
   const locked = jobActive(job);
-  document.querySelectorAll("#job-form input, #f-shape button, #f-content button, #f-presets button, #f-origin").forEach((el) => (el.disabled = locked));
+  $("job-form").hidden = $("map-hint").hidden = locked;
+  $("start-bar").hidden = locked;
+  document.querySelectorAll("#job-form input, #job-form button").forEach((el) => (el.disabled = locked));
+  if (state.world && !state.world.generate_structures) $("f-structures").querySelectorAll("button").forEach((b) => (b.disabled = true));
   renderButtons();
-  animateMap(jobActive(job) && job.state === "running" && job.spec.dimension === state.dimension);
   draw();
 }
 
@@ -548,6 +652,7 @@ async function fetchTile(layer, level, x, z, version) {
       const g = c.getContext("2d");
       g.drawImage(img, 0, 0);
       entry.data = g.getImageData(0, 0, TILE_PX, TILE_PX).data;
+      entry.biomes = countBiomes(entry.data);
     }
   } catch {
     entry.missing = true;
@@ -557,6 +662,43 @@ async function fetchTile(layer, level, x, z, version) {
     inflight--;
     draw();
   }
+}
+
+/** How many pixels of a tile each biome covers (every second pixel is enough for a legend). */
+function countBiomes(data) {
+  const counts = new Map();
+  for (let i = 0; i < data.length; i += 8) {
+    if (data[i + 3] === 0) continue;
+    const id = state.biomeByColor.get((data[i] << 16) | (data[i + 1] << 8) | data[i + 2]);
+    if (id) counts.set(id, (counts.get(id) || 0) + 1);
+  }
+  return counts;
+}
+
+/** Legend of the biome layer: the biomes of the tiles on screen, the largest first. */
+const LEGEND_ROWS = 10;
+let legendKey = "";
+function renderLegend(visible) {
+  const el = $("legend");
+  const loaded = state.layer === "biome"
+    ? visible.map((v) => [v, tiles.get(tileKey("biome", v.level, v.x, v.z))]).filter(([, e]) => e?.biomes)
+    : [];
+  const key = lang + loaded.map(([v, e]) => `${v.level}:${v.x},${v.z}@${e.version}`).join(";");
+  if (key === legendKey) return;
+  legendKey = key;
+  const total = new Map();
+  for (const [, e] of loaded) for (const [id, n] of e.biomes) total.set(id, (total.get(id) || 0) + n);
+  const sorted = [...total].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+  el.hidden = !sorted.length;
+  el.replaceChildren(...sorted.slice(0, LEGEND_ROWS).map((id) => {
+    const row = document.createElement("div");
+    const swatch = document.createElement("i");
+    swatch.style.background = state.biomeColor.get(id);
+    row.append(swatch, biomeName(id));
+    return row;
+  }));
+  const rest = sorted.length - LEGEND_ROWS;
+  if (rest > 0) el.append(Object.assign(document.createElement("div"), { className: "muted", textContent: t("other_biomes", { n: rest }) }));
 }
 
 /** Requests missing or outdated visible tiles, nearest to the centre first. */
@@ -611,6 +753,7 @@ async function selectDimension(id) {
   if (id === state.dimension) return;
   state.dimension = id;
   setSeg($("f-dimension"), id);
+  renderStructures();
   state.regions = new Map();
   regionsRev++;
   tiles.forEach((e) => e.img?.close?.());
@@ -640,7 +783,7 @@ function resize() {
 const toScreen = (x, z) => [(x - view.x) * view.scale + view.w / 2, (z - view.z) * view.scale + view.h / 2];
 const toWorld = (sx, sy) => [(sx - view.w / 2) / view.scale + view.x, (sy - view.h / 2) / view.scale + view.z];
 
-let drawQueued = false, drawTimer = 0, animating = false, dash = 0;
+let drawQueued = false, drawTimer = 0;
 function draw() {
   if (drawQueued) return;
   drawQueued = true;
@@ -652,18 +795,6 @@ function draw() {
 function scheduleDraw(ms) {
   if (!drawTimer) drawTimer = setTimeout(() => { drawTimer = 0; draw(); }, ms);
 }
-function animateMap(on) {
-  if (on === animating) return;
-  animating = on;
-  const tick = () => {
-    if (!animating) return;
-    dash = (dash + 0.6) % 16;
-    draw();
-    setTimeout(() => requestAnimationFrame(tick), 40);
-  };
-  if (on) tick();
-}
-
 /**
  * Draws tile (level, x, z). While it loads, the part of a coarser loaded tile is drawn instead, or
  * the finer tiles that are loaded (after zooming out), so the map does not go blank.
@@ -727,6 +858,7 @@ function render() {
     }
   }
   ensureTiles(visible);
+  renderLegend(visible);
 
   // Grids: chunks when zoomed in, regions otherwise.
   const grid = (step, alpha) => {
@@ -743,8 +875,8 @@ function render() {
     }
     g.stroke();
   };
-  if (16 * scale >= 10) grid(16, 0.05);
-  if (rpx >= 28) grid(REGION, 0.09);
+  if (16 * scale >= 14) grid(16, 0.06);
+  if (rpx >= 48) grid(REGION, 0.08);
 
   // Origin
   const [ox, oy] = toScreen(0, 0);
@@ -756,17 +888,11 @@ function render() {
   // Regions in progress
   const job = state.job;
   if (job && jobActive(job) && job.spec.dimension === state.dimension) {
-    g.strokeStyle = "#e8b04b";
-    g.lineWidth = 1.5;
-    g.setLineDash([5, 3]);
-    g.lineDashOffset = -dash;
     for (const [x, z] of job.current_regions || []) {
       const [sx, sy] = toScreen(x * REGION, z * REGION);
-      g.fillStyle = "rgba(232,176,75,0.07)";
+      g.fillStyle = "rgba(232,176,75,0.14)";
       g.fillRect(sx, sy, rpx, rpx);
-      g.strokeRect(sx + 0.75, sy + 0.75, rpx - 1.5, rpx - 1.5);
     }
-    g.setLineDash([]);
   }
 
   // Target shape
@@ -786,19 +912,25 @@ function render() {
     outside.addPath(path);
     g.fill(outside, "evenodd");
     g.restore();
-    g.strokeStyle = jobActive() ? "rgba(232,176,75,0.9)" : "#e8b04b";
-    g.lineWidth = hover.edge ? 2.5 : 1.5;
+    // Amber on a dark edge stays visible over water, grass and snow.
+    g.strokeStyle = "rgba(0,0,0,0.55)";
+    g.lineWidth = hover.edge ? 5 : 4;
+    g.stroke(path);
+    g.strokeStyle = "#e8b04b";
+    g.lineWidth = hover.edge ? 3 : 2;
     const handle = (hx, hy) => {
-      g.fillStyle = "#141619";
-      g.fillRect(hx - 4, hy - 4, 8, 8);
-      g.strokeStyle = "#e8b04b";
-      g.lineWidth = 1.5;
-      g.strokeRect(hx - 4, hy - 4, 8, 8);
+      g.beginPath();
+      g.arc(hx, hy, 6, 0, Math.PI * 2);
+      g.fillStyle = "#e8b04b";
+      g.fill();
+      g.strokeStyle = "rgba(0,0,0,0.55)";
+      g.lineWidth = 1;
+      g.stroke();
     };
     g.stroke(path);
     g.fillStyle = "#e8b04b";
     g.beginPath();
-    g.arc(cx, cy, 3, 0, Math.PI * 2);
+    g.arc(cx, cy, 3.5, 0, Math.PI * 2);
     g.fill();
     if (!jobActive()) {
       // Resize handles: the right edge; a rectangle also has the bottom edge and the corner.
@@ -820,7 +952,7 @@ function renderScale() {
   for (let p = 1; p < 1e7; p *= 10) for (const s of steps) if (s * p <= target) len = s * p;
   const el = $("scale");
   el.querySelector("i").style.width = Math.round(len * view.scale) + "px";
-  el.querySelector("span").textContent = `${fmtDistance(len)} ${lang === "ru" ? "бл." : "blocks"}`;
+  el.querySelector("span").textContent = `${fmtDistance(len)} ${t("blocks_short")}`;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -979,6 +1111,7 @@ function fitWorld() {
 $("zoom-in").onclick = () => zoomAt(view.w / 2, view.h / 2, 1.6);
 $("zoom-out").onclick = () => zoomAt(view.w / 2, view.h / 2, 1 / 1.6);
 $("zoom-fit").onclick = fitTarget;
+$("zoom-world").onclick = fitWorld;
 
 /** Biome under the cursor, from the biome tile of the level on screen (fetched when missing). */
 function biomeAt(x, z) {
@@ -1003,16 +1136,16 @@ function renderReadout() {
   const el = $("readout");
   if (hover.x == null) {
     const s = targetSpec();
-    el.innerHTML = `${t("center")} <b>${s.center_x}, ${s.center_z}</b>`;
+    el.innerHTML = `X ${s.center_x}, Z ${s.center_z}`;
     return;
   }
   const x = Math.floor(hover.x), z = Math.floor(hover.z);
   const cx = Math.floor(x / 16), cz = Math.floor(z / 16);
   const biome = biomeAt(x, z);
   const biomeHtml = biome
-    ? ` · <span class="biome"><i style="background:${state.biomeColor.get(biome)}"></i>${biomeName(biome)}</span>`
+    ? `<span class="biome"><i style="background:${state.biomeColor.get(biome)}"></i>${biomeName(biome)}</span>`
     : "";
-  el.innerHTML = `X <b>${x}</b> Z <b>${z}</b> · ${t("chunk")} ${cx}, ${cz} · r.${cx >> 5}.${cz >> 5}${biomeHtml}`;
+  el.innerHTML = `X ${x}, Z ${z}, ${t("chunk")} ${cx} ${cz}${biomeHtml}`;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1036,6 +1169,9 @@ $("f-content").querySelectorAll("button").forEach((b) => {
     renderContent();
     renderEstimate();
   };
+});
+$("f-structures").querySelectorAll("button").forEach((b) => {
+  b.onclick = () => { state.structures = b.dataset.value; renderStructures(); };
 });
 $("f-shape").querySelectorAll("button").forEach((b) => {
   b.onclick = () => { setShape(b.dataset.value); renderEstimate(); };
@@ -1067,6 +1203,8 @@ $("w-seed").onclick = async () => {
 $("job-form").addEventListener("submit", (e) => {
   e.preventDefault();
   if (formSpec().radius < 16) return $("f-radius").focus();
+  if (formStructures()?.length === 0 && state.structures === "some") return toast(t("structures_pick_one"), true);
+  $("confirm-overwrite").hidden = $("f-skip").checked;
   $("confirm").hidden = false;
   $("confirm-yes").focus();
 });
@@ -1076,7 +1214,10 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("confirm
 $("confirm-yes").onclick = async () => {
   $("confirm").hidden = true;
   try {
-    const { job } = await api("/api/job", { method: "POST", body: JSON.stringify(formSpec()) });
+    const body = { ...formSpec(), structures: formStructures() };
+    const { job, generation } = await api("/api/job", { method: "POST", body: JSON.stringify(body) });
+    // Other structures reopen the world on the server.
+    if (generation !== state.world.generation) return location.reload();
     renderJob(job);
     fitTarget();
   } catch (err) { toast(err.message, true); }
@@ -1087,16 +1228,21 @@ $("btn-pause").onclick = jobAction("pause");
 $("btn-resume").onclick = jobAction("resume");
 $("btn-cancel").onclick = jobAction("cancel");
 
-$("lang-toggle").onclick = () => {
-  lang = lang === "ru" ? "en" : "ru";
+document.querySelectorAll("[data-lang]").forEach((b) => {
+  b.onclick = () => setLanguage(b.dataset.lang);
+});
+
+function setLanguage(value) {
+  lang = value;
   storage.set("chunker_lang", lang);
+  if (!$("picker").hidden) return showPicker(picker.canGoBack);
   applyI18n();
   renderContent();
   if (state.world) renderWorld(state.world);
   renderEstimate();
   renderJob(state.job);
   renderReadout();
-};
+}
 
 // ---------------------------------------------------------------------------------------------
 // World picker
@@ -1108,20 +1254,19 @@ function versionLabel(c) {
   return c.supported ? v : t("not_supported", { v });
 }
 
-function worldRow(c, current) {
+function worldRow(c) {
   const b = document.createElement("button");
   b.type = "button";
-  b.className = "world-row" + (c.path === current ? " current" : "");
+  b.className = "world-row";
   const played = c.last_played ? new Date(c.last_played).toLocaleDateString(locale()) : "";
   const ver = c.has_level ? versionLabel(c) : t("no_level");
-  b.innerHTML = `<span class="name"><span></span><span class="kind"></span></span>
-    <span class="mono path"></span>
-    <span class="meta"><span class="ver${c.has_level && c.supported ? "" : " bad"}"></span><span></span></span>`;
-  b.querySelector(".name span").textContent = c.name;
-  b.querySelector(".name .kind").textContent = t("kind_" + c.kind);
-  b.querySelector(".path").textContent = c.path;
+  b.innerHTML = `<div><div class="name"></div><div class="muted one-line path"></div></div>
+    <div class="meta"><div class="ver"></div><div class="muted played"></div></div>`;
+  b.querySelector(".name").textContent = c.name;
+  b.querySelector(".path").textContent = b.title = c.path;
   b.querySelector(".ver").textContent = ver;
-  b.querySelector(".meta span:last-child").textContent = played ? t("last_played", { d: played }) : "";
+  b.querySelector(".ver").classList.toggle("bad", !c.has_level || !c.supported);
+  b.querySelector(".played").textContent = played ? t("last_played", { d: played }) : "";
   b.disabled = !c.has_level || !c.supported;
   b.onclick = () => openWorld(c.path);
   return b;
@@ -1134,14 +1279,14 @@ async function showPicker(canGoBack) {
   $("picker").hidden = false;
   $("p-back").hidden = !canGoBack;
   applyI18n();
-  $("p-lang").textContent = lang === "ru" ? "EN" : "RU";
   const list = $("p-list");
-  list.innerHTML = `<p class="hint">${t("searching")}</p>`;
+  list.innerHTML = `<p class="muted">${t("searching")}</p>`;
   browse(null);
   try {
     const r = await api("/api/worlds");
-    list.replaceChildren(...r.worlds.map((c) => worldRow(c, r.current)));
-    if (!r.worlds.length) list.innerHTML = `<p class="hint">${t("nothing_found")}</p>`;
+    $("p-versions").textContent = t("supported_versions", { v: r.versions.join(", ") });
+    list.replaceChildren(...r.worlds.map(worldRow));
+    if (!r.worlds.length) list.innerHTML = `<p class="muted">${t("nothing_found")}</p>`;
     const start = r.current || r.worlds[0]?.path;
     if (start) browse(start.replace(/[\\/][^\\/]+$/, "") || start);
   } catch (e) {
@@ -1158,20 +1303,20 @@ async function browse(path) {
     picker.selected = r.candidate;
     const open = $("p-open");
     open.disabled = !(r.candidate && r.candidate.has_level && r.candidate.supported);
-    open.title = r.candidate ? `${r.candidate.name} · ${r.candidate.has_level ? versionLabel(r.candidate) : t("no_level")}` : "";
+    open.title = r.candidate ? `${r.candidate.name}, ${r.candidate.has_level ? versionLabel(r.candidate) : t("no_level")}` : "";
     const rows = [];
     if (r.path) {
       const up = document.createElement("button");
       up.type = "button";
-      up.innerHTML = "<i></i>..";
+      up.textContent = "..";
       up.onclick = () => browse(r.parent);
       rows.push(up);
     }
     for (const e of r.entries) {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = e.kind ? "world" : "";
-      b.innerHTML = `<i></i><span></span>${e.kind ? `<span class="kind">${t("kind_" + e.kind)}</span>` : ""}`;
+      b.className = e.kind ? "world-folder" : "";
+      b.innerHTML = `<span></span>${e.kind ? `<span class="kind">${t("kind_" + e.kind)}</span>` : ""}`;
       b.querySelector("span").textContent = e.name;
       b.onclick = () => browse(e.path);
       rows.push(b);
@@ -1202,11 +1347,6 @@ async function openWorld(path) {
 $("p-path-form").addEventListener("submit", (e) => { e.preventDefault(); browse($("p-path").value.trim()); });
 $("p-open").onclick = () => picker.selected && openWorld(picker.selected.path);
 $("p-back").onclick = () => location.reload();
-$("p-lang").onclick = () => {
-  lang = lang === "ru" ? "en" : "ru";
-  storage.set("chunker_lang", lang);
-  showPicker(picker.canGoBack);
-};
 $("w-change").onclick = () => showPicker(true);
 
 window.addEventListener("resize", resize);
@@ -1229,6 +1369,7 @@ window.addEventListener("resize", resize);
   renderContent();
   const { job } = await api("/api/job");
   if (job) state.dimension = job.spec.dimension;
+  setStructures(world.structures);
   renderWorld(world);
   resize();
   if (job) setForm(job.spec);

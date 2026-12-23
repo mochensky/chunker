@@ -15,7 +15,7 @@
     <form id="login-form" class="login-box">
       <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-name">chunker</span></div>
       <p data-i18n="login_hint">Enter the access token printed in the server console.</p>
-      <input id="login-token" type="password" autocomplete="current-password" placeholder="token" spellcheck="false">
+      <input id="login-token" class="field-input" type="password" autocomplete="current-password" spellcheck="false" aria-label="Token">
       <button type="submit" class="primary" data-i18n="login">Sign in</button>
     </form>
   </div>
@@ -25,79 +25,85 @@
       <header class="brand">
         <span class="logo" aria-hidden="true"></span>
         <span class="brand-name">chunker</span>
-        <button class="ghost lang" id="p-lang" type="button" title="Language">RU</button>
-      </header>
-      <div class="picker-body">
-        <h1 data-i18n="pick_title">Choose a world</h1>
-        <p class="muted" data-i18n="pick_text">Pick a server folder or a world folder on this machine. The game version is detected from level.dat.</p>
-        <h2 data-i18n="pick_found">Found</h2>
-        <div class="world-list" id="p-list"><p class="hint" data-i18n="searching">Searching…</p></div>
-        <h2 data-i18n="pick_browse">Browse</h2>
-        <form class="inputs" id="p-path-form">
-          <label class="input grow"><input id="p-path" class="mono" spellcheck="false" placeholder="C:\servers\survival"></label>
-          <button type="submit" data-i18n="go">Go</button>
-        </form>
-        <div class="browser" id="p-browser"></div>
-        <div class="actions">
-          <button type="button" id="p-back" data-i18n="back" hidden>Back</button>
-          <button type="button" class="primary" id="p-open" data-i18n="open_folder" disabled>Open this folder</button>
+        <div class="seg lang" role="radiogroup" aria-label="Language">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ru">RU</button>
         </div>
+      </header>
+      <h1 data-i18n="pick_title">Choose a world</h1>
+      <p class="muted" id="p-versions"></p>
+      <div class="world-list" id="p-list"></div>
+      <h2 data-i18n="pick_browse">Another folder</h2>
+      <form class="inputs" id="p-path-form">
+        <input id="p-path" class="field-input mono" spellcheck="false" placeholder="C:\servers\survival" aria-label="Path">
+        <button type="submit" data-i18n="go">Go</button>
+      </form>
+      <div class="browser" id="p-browser"></div>
+      <div class="actions end">
+        <button type="button" id="p-back" data-i18n="back" hidden>Back</button>
+        <button type="button" class="primary" id="p-open" data-i18n="open_folder" disabled>Open this folder</button>
       </div>
     </div>
   </div>
 
   <div id="app" class="app" hidden>
     <aside class="panel">
-      <header class="brand">
-        <span class="logo" aria-hidden="true"></span>
-        <span class="brand-name">chunker</span>
-        <span class="tag mono" id="mc-version"></span>
-        <button class="ghost lang" id="lang-toggle" type="button" title="Language">RU</button>
-      </header>
+      <div class="panel-scroll">
+        <header class="brand">
+          <span class="logo" aria-hidden="true"></span>
+          <span class="brand-name">chunker</span>
+          <span class="tag mono" id="mc-version"></span>
+          <div class="seg lang" role="radiogroup" aria-label="Language">
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="ru">RU</button>
+          </div>
+        </header>
 
-      <section class="block">
-        <div class="world-head">
-          <h1 id="w-name">—</h1>
-          <button type="button" class="ghost small" id="w-change" data-i18n="change">Change</button>
-          <span class="status" id="w-status"><i></i><span id="w-status-text"></span></span>
-        </div>
-        <dl class="facts">
-          <div><dt data-i18n="seed">Seed</dt><dd><button type="button" class="copy mono" id="w-seed" title="Copy">—</button></dd></div>
-          <div><dt data-i18n="packs">Data packs</dt><dd class="chips" id="w-packs"></dd></div>
-          <div><dt data-i18n="folder">Folder</dt><dd class="mono path" id="w-dir"></dd></div>
-        </dl>
-        <p class="note danger" id="w-busy" hidden data-i18n="server_busy_note">The Minecraft server is running. Stop it before generating — chunker writes region files directly.</p>
-      </section>
+        <section class="block world">
+          <div class="world-head">
+            <h1 id="w-name"></h1>
+            <button type="button" class="link" id="w-change" data-i18n="change">Change</button>
+          </div>
+          <dl class="facts">
+            <div><dt data-i18n="seed">Seed</dt><dd><button type="button" class="copy mono" id="w-seed" title="Copy" data-i18n-title="copy"></button></dd></div>
+            <div><dt data-i18n="folder">Folder</dt><dd class="mono one-line" id="w-dir"></dd></div>
+            <div id="w-packs-row"><dt data-i18n="packs">Data packs</dt><dd id="w-packs"></dd></div>
+          </dl>
+          <p class="note danger" id="w-busy" hidden data-i18n="server_busy_note">The Minecraft server is running. Stop it before generating: chunker writes to the world's files directly.</p>
+        </section>
 
-      <section class="block">
-        <h2 data-i18n="new_job">New task</h2>
-        <form id="job-form" autocomplete="off">
-          <div class="field">
-            <span class="label" data-i18n="dimension">Dimension</span>
-            <div class="seg" id="f-dimension" role="radiogroup"></div>
+        <section class="block">
+          <h2 data-i18n="dimension">Dimension</h2>
+          <div class="seg" id="f-dimension" role="radiogroup"></div>
+        </section>
+
+        <section class="block" id="job" hidden>
+          <div class="job-head">
+            <h2 data-i18n="progress_title">Progress</h2>
+            <span class="state" id="j-state"></span>
           </div>
-          <div class="field">
-            <span class="label" data-i18n="center">Center</span>
-            <div class="inputs">
-              <label class="input"><span>X</span><input id="f-x" type="number" value="0" step="1"></label>
-              <label class="input"><span>Z</span><input id="f-z" type="number" value="0" step="1"></label>
-              <button type="button" class="icon" id="f-origin" title="0, 0"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></svg></button>
-            </div>
+          <div class="job-pct">
+            <span class="pct mono" id="j-pct">0%</span>
+            <span class="mono muted" id="j-count"></span>
           </div>
-          <div class="field" id="f-radius-field">
-            <span class="label" data-i18n="radius">Radius</span>
-            <div class="inputs">
-              <label class="input grow"><input id="f-radius" type="number" value="1024" min="16" step="16"><span class="suffix" data-i18n="blocks">blocks</span></label>
-            </div>
-            <div class="presets" id="f-presets"></div>
+          <div class="meter"><div class="meter-fill" id="j-bar"></div></div>
+          <div class="stats">
+            <div><b class="mono" id="j-rate"></b><span data-i18n="cps">chunks/s</span></div>
+            <div><b class="mono" id="j-eta"></b><span data-i18n="eta">remaining</span></div>
+            <div><b class="mono" id="j-elapsed"></b><span data-i18n="elapsed">elapsed</span></div>
           </div>
-          <div class="field" id="f-size-field" hidden>
-            <span class="label" data-i18n="size">Size</span>
-            <div class="inputs">
-              <label class="input grow"><span>X</span><input id="f-w" type="number" value="2048" min="32" step="16"></label>
-              <label class="input grow"><span>Z</span><input id="f-l" type="number" value="2048" min="32" step="16"></label>
-            </div>
+          <p class="hint" id="j-what"></p>
+          <p class="note ok" id="j-done" hidden data-i18n="done_note">All chunks are saved. The server can be started now.</p>
+          <p class="note danger" id="j-error" hidden></p>
+          <div class="actions" id="j-actions">
+            <button type="button" id="btn-pause" data-i18n="pause">Pause</button>
+            <button type="button" class="primary" id="btn-resume" data-i18n="resume">Resume</button>
+            <button type="button" id="btn-cancel" data-i18n="cancel">Cancel</button>
           </div>
+        </section>
+
+        <form class="block" id="job-form" autocomplete="off">
+          <h2 data-i18n="new_job">New task</h2>
           <div class="field">
             <span class="label" data-i18n="shape">Shape</span>
             <div class="seg" id="f-shape" role="radiogroup">
@@ -107,94 +113,101 @@
             </div>
           </div>
           <div class="field">
-            <span class="label" data-i18n="content">What to generate</span>
+            <span class="label" data-i18n="center">Center</span>
+            <div class="inputs">
+              <label class="input"><span>X</span><input id="f-x" type="number" value="0" step="1"></label>
+              <label class="input"><span>Z</span><input id="f-z" type="number" value="0" step="1"></label>
+              <button type="button" class="icon" id="f-origin" title="Set to 0, 0" data-i18n-title="to_origin"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></svg></button>
+            </div>
+          </div>
+          <div class="field" id="f-radius-field">
+            <span class="label" data-i18n="radius">Radius, blocks</span>
+            <div class="inputs">
+              <label class="input"><input id="f-radius" type="number" value="1024" min="16" step="16"></label>
+            </div>
+            <div class="seg" id="f-presets"></div>
+          </div>
+          <div class="field" id="f-size-field" hidden>
+            <span class="label" data-i18n="size">Size, blocks</span>
+            <div class="inputs">
+              <label class="input"><span>X</span><input id="f-w" type="number" value="2048" min="32" step="16"></label>
+              <label class="input"><span>Z</span><input id="f-l" type="number" value="2048" min="32" step="16"></label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label" data-i18n="content">Contents</span>
             <div class="seg" id="f-content" role="radiogroup">
               <button type="button" data-value="full" data-i18n="content_full">Everything</button>
               <button type="button" data-value="terrain" data-i18n="content_terrain">Terrain only</button>
             </div>
             <p class="hint" id="f-content-hint"></p>
           </div>
+          <div class="field">
+            <span class="label" data-i18n="structures">Structures</span>
+            <div class="seg" id="f-structures" role="radiogroup">
+              <button type="button" data-value="all" data-i18n="structures_all">All</button>
+              <button type="button" data-value="some" data-i18n="structures_some">Choose</button>
+              <button type="button" data-value="none" data-i18n="structures_none">None</button>
+            </div>
+            <div class="picks" id="f-sets" hidden></div>
+            <p class="hint" id="f-structures-hint" hidden></p>
+          </div>
           <details class="more">
-            <summary data-i18n="advanced">Advanced</summary>
+            <summary data-i18n="advanced">More settings</summary>
             <div class="field">
               <span class="label"><span data-i18n="threads">Threads</span> <output class="mono" id="f-threads-out"></output></span>
               <input type="range" id="f-threads" min="1" value="1">
             </div>
-            <label class="check"><input type="checkbox" id="f-skip" checked><span data-i18n="skip_existing">Skip chunks that already exist</span></label>
+            <label class="check"><input type="checkbox" id="f-skip" checked><span data-i18n="skip_existing">Keep chunks that already exist</span></label>
           </details>
-          <div class="estimate">
-            <div><b class="mono" id="e-chunks">0</b><span data-i18n="chunks">chunks</span></div>
-            <div><b class="mono" id="e-disk">0</b><span data-i18n="on_disk">on disk</span></div>
-            <div><b class="mono" id="e-time">—</b><span id="e-time-label" data-i18n="time">time</span></div>
-          </div>
-          <button type="submit" class="primary" id="btn-start" data-i18n="start">Start generation</button>
-          <p class="hint" data-i18n="map_hint">Click the map to place the center, drag the outline to resize. Shift + drag draws a rectangle.</p>
         </form>
-      </section>
 
-      <section class="block" id="job">
-        <div class="job-head">
-          <h2 data-i18n="progress">Progress</h2>
-          <span class="state" id="j-state" data-state="idle"></span>
-        </div>
-        <div class="meter"><div class="meter-fill" id="j-bar"></div></div>
-        <div class="job-pct">
-          <span class="pct mono" id="j-pct">0%</span>
-          <span class="mono muted" id="j-count"></span>
-        </div>
-        <div class="stats">
-          <div><b class="mono" id="j-rate">0</b><span data-i18n="cps">chunks/s</span></div>
-          <div><b class="mono" id="j-eta">—</b><span data-i18n="eta">remaining</span></div>
-          <div><b class="mono" id="j-elapsed">—</b><span data-i18n="elapsed">elapsed</span></div>
-        </div>
-        <dl class="facts compact">
-          <div><dt data-i18n="generated">Generated</dt><dd class="mono" id="j-gen">0</dd></div>
-          <div><dt data-i18n="skipped">Skipped</dt><dd class="mono" id="j-skip">0</dd></div>
-          <div><dt data-i18n="regions">Regions</dt><dd class="mono" id="j-regions">0 / 0</dd></div>
-        </dl>
-        <p class="note danger" id="j-error" hidden></p>
-        <div class="actions">
-          <button type="button" id="btn-pause" data-i18n="pause">Pause</button>
-          <button type="button" id="btn-resume" data-i18n="resume">Resume</button>
-          <button type="button" id="btn-cancel" class="danger" data-i18n="cancel">Cancel</button>
-        </div>
-      </section>
+        <footer class="foot"><span class="mono" id="app-version"></span><a href="https://github.com/mochensky/chunker" target="_blank" rel="noopener">GitHub</a></footer>
+      </div>
 
-      <footer class="foot" data-i18n-html="experimental">
-        Terrain, structures, features and structure mobs are generated bit-exact with vanilla. The server
-        adds light and the first animals when the chunks load.
-      </footer>
+      <div class="start-bar" id="start-bar">
+        <div class="stats cells">
+          <div><b class="mono" id="e-chunks"></b><span id="e-chunks-label"></span></div>
+          <div><b class="mono" id="e-disk"></b><span data-i18n="on_disk">on disk</span></div>
+          <div><b class="mono" id="e-time"></b><span data-i18n="time">time</span></div>
+        </div>
+        <button type="submit" class="primary" id="btn-start" form="job-form" data-i18n="start">Start generation</button>
+      </div>
     </aside>
 
     <main class="map" id="map-wrap">
       <canvas id="map"></canvas>
-      <div class="map-bar">
-        <div class="seg small" id="layer" role="radiogroup">
+      <div class="map-top">
+        <div class="seg" id="layer" role="radiogroup">
           <button type="button" data-value="surface" data-i18n="layer_surface">Terrain</button>
           <button type="button" data-value="biome" data-i18n="layer_biome">Biomes</button>
         </div>
+        <div class="legend" id="legend" hidden></div>
       </div>
       <div class="map-tools">
-        <button type="button" class="icon" id="zoom-in" title="Zoom in"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button>
-        <button type="button" class="icon" id="zoom-out" title="Zoom out"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button>
-        <button type="button" class="icon" id="zoom-fit" title="Fit"><svg viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+        <button type="button" id="zoom-in" title="Zoom in" data-i18n-title="zoom_in"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button>
+        <button type="button" id="zoom-out" title="Zoom out" data-i18n-title="zoom_out"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button>
+        <button type="button" id="zoom-fit" title="Show the selected area" data-i18n-title="zoom_fit"><svg viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
+        <button type="button" id="zoom-world" title="Show all generated chunks" data-i18n-title="zoom_world"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c2.4 3.2 2.4 7.8 0 11M8 2.5c-2.4 3.2-2.4 7.8 0 11"/></svg></button>
       </div>
+      <div class="map-hint" id="map-hint" data-i18n="map_hint">Click to move the center, drag the outline to resize</div>
       <div class="readout mono" id="readout"></div>
       <div class="scale mono" id="scale"><i></i><span></span></div>
     </main>
   </div>
 
   <div class="modal" id="confirm" hidden>
-    <div class="modal-box" role="dialog" aria-modal="true">
-      <h3 data-i18n="confirm_title">Start generation?</h3>
-      <p data-i18n="confirm_text">Make sure the Minecraft server is stopped: chunker writes the region files directly.</p>
-      <div class="actions">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h2 id="confirm-title" data-i18n="confirm_title">Is the server stopped?</h2>
+      <p data-i18n="confirm_text">chunker writes to the world's files directly, so the Minecraft server must not be running.</p>
+      <p class="note danger" id="confirm-overwrite" hidden data-i18n="confirm_overwrite">Existing chunks in this area will be overwritten, player builds included.</p>
+      <div class="actions end">
         <button type="button" id="confirm-no" data-i18n="back">Back</button>
-        <button type="button" class="primary" id="confirm-yes" data-i18n="start">Start generation</button>
+        <button type="button" class="primary" id="confirm-yes" data-i18n="confirm_start">Start</button>
       </div>
     </div>
   </div>
-  <div class="toast" id="toast" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
   <script src="/app.js"></script>
 </body>
 </html>
