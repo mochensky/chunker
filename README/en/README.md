@@ -1,47 +1,68 @@
 # chunker
 
-A world pre-generator for Minecraft Java Edition written in Rust. Select an area on a live map or use the command line to generate chunks before players explore them.
+![chunker](../assets/banner_en.png)
 
-Only **Minecraft Java Edition 26.3** is currently supported. Support for other versions is planned.
+A pre-generator of [Minecraft: Java Edition](https://www.minecraft.net) worlds. Runs next to a stopped server, generates chunks identical to vanilla ones, writes them straight into the world and shows the progress on a live map in the browser.
+
+## Contents
+
+- **Getting started**
+  - [Features](#features)
+  - [Supported versions](#supported-versions)
+  - [Requirements](#requirements)
+  - [Installation](#installation)
+  - [Quick start](#quick-start)
+- **Usage**
+  - [Command line](#command-line)
+  - [Access token](#access-token)
+  - [VPS / server (systemd)](#vps--server-systemd)
+- **Reference**
+  - [Performance](#performance)
+  - [How it works](#how-it-works)
+- [Project structure](#project-structure)
+
+## Features
+
+![Live map while an area is being generated](../assets/map-en.png)
+
+**Generation**
+
+- **Finished chunks** - [chunker-worldgen](https://github.com/mochensky/chunker-worldgen) generates terrain, structures, features and structure mobs in parallel.
+- **Structures** - generate all structures, none or only the ones you choose, for example villages and strongholds.
+- **Terrain only** - save chunks at the `terrain` stage and let the server place structures and features on first load.
+- **Existing chunks** - `generate` skips saved chunks. The web interface lets you change this setting.
+- **Data packs** - the world's data packs are taken into account, in the order of `level.dat`.
+
+**Web interface**
+
+- **Live map** - the world as it is generated (terrain and biomes), the area chosen with the mouse, progress, speed and remaining time. Works the same on a home computer and on a VPS or hosting.
+- **Any area** - a square, a circle or a rectangle around any point, in the Overworld, the Nether or the End.
+- **Size estimate** - the number of chunks, the disk space and the time before you start; the disk space is measured on sample chunks of the chosen area.
+- **Pause and resume** - a task can be paused, resumed and cancelled. It also continues after the program is restarted.
+- **Russian and English** - the interface language can be switched.
+
+**Servers**
+
+- **Vanilla and Paper** - opens worlds of both, with the structure seeds of `spigot.yml`, the generation settings of Paper and the worlds created by plugins.
+- **Safe for the world** - chunker locks the world (`session.lock`) like the server does, and refuses to run while the server is running.
+- **Single binary** - the web interface is embedded. Game data comes from the vanilla server JAR.
 
 > [!IMPORTANT]
 > Stop the server or close the single-player world and make a backup before writing to it.
 
-## Contents
+## Supported versions
 
-- **Setup**
-  - [Features](#features)
-  - [Requirements](#requirements)
-  - [Installation](#installation)
-  - [Quick start](#quick-start)
-- **Running chunker**
-  - [Command line](#command-line)
-  - [Access token](#access-token)
-  - [Deploying on a VPS](#deploying-on-a-vps)
-- **Reference**
-  - [Performance](#performance)
-  - [How it works](#how-it-works)
-  - [License](#license)
-  - [Project structure](#project-structure)
-
-## Features
-
-- **Generation** - [chunker-worldgen](https://github.com/mochensky/chunker-worldgen) generates terrain, structures, features and structure mobs in parallel.
-
-- **Web interface** - a live map of the world (terrain and biomes), the area chosen with the mouse, progress, speed and remaining time. Works the same on a home computer and on a VPS or hosting.
-- **Any area** - a square, a circle or a rectangle around any point, in the Overworld, the Nether or the End.
-- **Size estimate** - the number of chunks, the disk space and the time before you start; the disk space is measured on sample chunks of the chosen area.
-- **Pause and resume** - a task can be paused, resumed and cancelled. It also continues after the program is restarted.
-- **Existing chunks** - `generate` skips saved chunks. The web interface lets you change this setting.
-- **Terrain only** - save chunks at the `terrain` stage and let the server place structures and features on first load.
-- **Data packs** - the world's data packs are taken into account, in the order of `level.dat`.
-- **Safe for the world** - chunker locks the world (`session.lock`) like the server does, and refuses to run while the server is running.
-- **Single binary** - the web interface is embedded. Game data comes from the vanilla server JAR.
-- **Russian and English** - the interface language can be switched.
+| Minecraft Java Edition | Since chunker |
+|---|---|
+| 26.4.1 | 1.0.0 |
+| 26.4 | 1.0.0 |
+| 26.3 | 0.1.0 |
 
 ## Requirements
 
-- A Minecraft 26.3 world: a server folder or a single-player world folder. The world must be created first (start the server once).
+- A world of a [supported version](#supported-versions): a server folder or a single-player world folder. The world must be created first (start the server once).
+- A world of the vanilla server or of Paper (checked with Paper 26.3; servers based on it, such as Purpur, use the same files). Structure seeds from `spigot.yml`, `feature-seeds` and `generate-flat-bedrock` from the Paper settings are taken into account.
+- A world created by a plugin (Multiverse and others) needs at least one generated chunk: chunker tells by it whether the world is an Overworld, a Nether or an End. Worlds with a custom generator of a plugin are not supported, chunker would fill them with vanilla terrain.
 - The server must be stopped while chunker generates.
 - Internet access if the server JAR is missing and needs to be downloaded from Mojang.
 - Rust 1.90+ (only when building from source; not needed for the pre-built binaries).
@@ -100,7 +121,9 @@ chmod +x chunker-macos-arm64
 ./chunker-macos-arm64 serve --host 127.0.0.1
 ```
 
-To select a folder explicitly, run `chunker --path /path/to/server serve --host 127.0.0.1`. Without `--path`, chunker tries the current folder. If no world opens, use the world picker or browse for a folder.
+To select a folder explicitly, run `chunker --path /path/to/server serve --host 127.0.0.1`. Without `--path`, chunker tries the current folder. If no world opens, choose one of the worlds found on the machine or browse for a folder.
+
+![Choosing a world](../assets/picker-en.png)
 
 Example output
 
@@ -117,11 +140,21 @@ Open the printed URL on the same computer. The browser stores the token in a coo
 1. Choose the dimension.
 2. Click the map to place the center, or type the coordinates.
 3. Set the radius, or choose a preset. Drag the outline on the map to resize it. Shift + drag draws a rectangle.
-4. Choose what to generate: everything, or terrain only.
-5. Check the estimated time and disk usage. Leave **Skip chunks that already exist** enabled to preserve saved chunks, then click **Start generation**.
+4. Choose the contents: everything, or terrain only. Below, choose which structures to generate.
+5. Check the estimated time and disk usage. Leave **Keep chunks that already exist** enabled (under **More settings**), then click **Start generation**.
 
 > [!WARNING]
-> Clearing **Skip chunks that already exist** allows chunker to overwrite chunks, including player builds.
+> Structures you leave out never appear in the generated chunks, the server does not add them later. Clearing **Keep chunks that already exist** allows chunker to overwrite chunks, including player builds.
+
+![Choosing an area and structures](../assets/area-en.png)
+
+The **Biomes** layer shows the biomes on screen with a legend.
+
+![Biome layer of the map](../assets/biomes-en.png)
+
+The interface also works on a phone.
+
+<img src="../assets/phone-en.png" alt="chunker on a phone" width="320">
 
 ## Command line
 
@@ -139,6 +172,9 @@ chunker --path /path/to/server generate --shape rectangle --radius 1024 --radius
 
 # Terrain only
 chunker --path /path/to/server generate --radius 1024 --terrain-only
+
+# Only villages and strongholds
+chunker --path /path/to/server generate --radius 1024 --structures villages,strongholds
 
 # Information about the world
 chunker --path /path/to/server info
@@ -177,6 +213,7 @@ For diagnostics, see `chunker compare --help` and `chunker dump-chunk --help`.
 | `--shape <shape>` | `square` (default), `circle` or `rectangle` |
 | `--threads <n>` | worker threads, `0` for all CPUs (default) |
 | `--terrain-only` | only terrain; the server places structures and features later |
+| `--structures <list>` | `all` (default), `none`, or ids of structure sets or structures separated by commas: `villages,strongholds` |
 
 ## Access token
 
@@ -188,9 +225,9 @@ Use `serve --token` or set `CHUNKER_TOKEN` when running `serve` explicitly. Othe
 > [!IMPORTANT]
 > Keep the printed link private. Anyone with the token can start a job. The default bind address is `0.0.0.0`. Use `serve --host 127.0.0.1` for local access.
 
-## Deploying on a VPS
+## VPS / server (systemd)
 
-### Step 1: Upload the binary to the server
+### 1. Upload the binary to the server
 
 ```bash
 scp chunker-linux-amd64 user@your-server:/opt/minecraft/
@@ -198,10 +235,29 @@ ssh user@your-server
 chmod +x /opt/minecraft/chunker-linux-amd64
 ```
 
-### Step 2: Stop the Minecraft server and run chunker
+### 2. Stop the Minecraft server and run chunker
 
 ```bash
 cd /opt/minecraft
+./chunker-linux-amd64
+```
+
+chunker prints a link with the address of the server. Open it on any device, a phone too:
+
+```
+INFO chunker::web: from other devices: http://203.0.113.10:8730/?token=3f9c1a...
+```
+
+If the page does not open, allow TCP port 8730 in the firewall of the server and in the control panel of the hosting. `serve --port` sets another port.
+
+> [!WARNING]
+> The connection by IP address is not encrypted, and anyone with the link can overwrite chunks of the world. Stop chunker when the generation is done, or use the SSH tunnel below.
+
+#### Through an SSH tunnel
+
+The page is then reachable only through SSH. Run on the server:
+
+```bash
 ./chunker-linux-amd64 serve --host 127.0.0.1
 ```
 
@@ -211,7 +267,7 @@ On your own computer, open a second terminal and keep the tunnel running while y
 ssh -N -L 8730:127.0.0.1:8730 user@your-server
 ```
 
-### Step 3: Keep it running after the SSH session ends (optional)
+### 3. Keep it running after the SSH session ends (optional)
 
 To use systemd, stop the foreground instance first. The example assumes a `minecraft` user with write access to the world. Save it as `/etc/systemd/system/chunker.service`.
 
@@ -243,6 +299,8 @@ Stop it with `sudo systemctl stop chunker` before you start the Minecraft server
 
 ### chunker vs. Chunky
 
+Measured on Minecraft 26.3 with chunker 0.1. Version 1.0.0 has not been measured this way yet.
+
 On the same 4,225 Overworld chunks with 24 workers, **chunker cut the time spent generating on a running server by 42%**, from 6.99 s to 4.08 s. Including the offline step, the total time to `full` fell from 6.99 s to 6.81 s.
 
 | Metric | [Chunky on Paper](https://modrinth.com/plugin/chunky/version/IGu4woND) | chunker | chunker `--terrain-only` |
@@ -262,29 +320,27 @@ Medians of three runs per workflow on a Ryzen 9 9900X. Each total is the median 
 The 0.18 s difference to `full` is too small to establish a consistent overall lead from three runs on one area.
 
 > [!IMPORTANT]
-> Paper 26.3 build 277 stored generation settings per dimension. chunker could not open that layout directly. For these tests only, a copy of the Overworld settings was placed at the vanilla world-level path in disposable copies. chunker skipped the unsupported `paper` data pack.
+> Paper 26.3 build 277 stores generation settings per dimension. chunker 0.1 could not open that layout, 1.0.0 can. For these tests only, a copy of the Overworld settings was placed at the vanilla world-level path in disposable copies. chunker skipped the unsupported `paper` data pack.
 
 ### Pre-generation with 24 threads
 
-On a Ryzen 9 9900X, chunker generated **1,875 chunks/s** in terrain-only mode and **1,287 chunks/s** in the default mode. Skipping decoration increased median job throughput by **46%**.
+| Minecraft | Default, chunks/s | `--terrain-only`, chunks/s |
+|---|---:|---:|
+| 26.4.1 | **1,512** | **2,068** |
+| 26.3 | **1,485** | **2,020** |
 
-| Mode | Median chunks/s | Work left for the server |
-|---|---:|---|
-| `--terrain-only` | **1,875** | Place structure pieces, ores, trees and other features, then handle lighting and initial mob spawning |
-| Default | **1,287** | Handle lighting and initial mob spawning |
+Default jobs leave lighting and initial mob spawning to the server. With `--terrain-only` it also places structure pieces, ores, trees and other features.
 
-These are the final rates reported by `chunker generate` across nine jobs per mode, including region writes. With process startup and shutdown included, the medians were 1,788 and 1,239 chunks/s, respectively.
+Medians of nine runs of the library behind chunker (chunker-worldgen 0.3.0) on a Ryzen 9 9900X, over three areas of 4,096 Overworld chunks. The time includes writing the region files. Opening the world is excluded.
 
 ### Single-thread comparison with Java
 
-On a Ryzen 9 9900X, the Rust terrain benchmark generated **1.52 times as many chunks per second** as the Java oracle. Both ran one generation thread over the same 400 Overworld chunks. The table shows medians across five runs.
+| Minecraft | chunker-worldgen 0.3.0 | Java oracle | Speedup |
+|---|---:|---:|---:|
+| 26.4 | **235 chunks/s** | 147 chunks/s | **1.60×** |
+| 26.3 | **199 chunks/s** | 127 chunks/s | **1.57×** |
 
-| Implementation | Median time per chunk | Chunks/s |
-|---|---:|---:|
-| chunker-worldgen 0.2.1 (Rust) | **5.17 ms** | **194** |
-| Minecraft 26.3 (Java oracle) | 7.85 ms | 127 |
-
-The Java oracle calls the vanilla server classes through reflection and builds temporary neighbor chunks. These numbers include that overhead and exclude structures, decoration, lighting and disk writes. Full server and Chunky throughput can differ.
+Terrain of the same 400 Overworld chunks. The Java oracle calls the vanilla server classes through reflection and builds temporary neighbor chunks. These numbers include that overhead and exclude structures, decoration, lighting and disk writes. Full server and Chunky throughput can differ.
 
 [Benchmark setup and individual results](https://github.com/mochensky/chunker-worldgen/blob/main/README/en/README.md#performance)
 
@@ -293,13 +349,7 @@ The Java oracle calls the vanilla server classes through reflection and builds t
 - chunker reads `level.dat`, the world generation settings and the data packs of the world, and the game data from the vanilla server jar.
 - Chunks are generated region by region, nearest to the center first, on all CPU cores.
 - Full generation saves chunks at `features`. The server handles lighting and initial mob spawning. With `--terrain-only`, the saved status is `terrain`.
-- Progress is saved in `<world>/.chunker/job.json`, map previews in `<world>/.chunker/preview/`. The folder can be deleted after the generation.
-
-## License
-
-MIT or Apache-2.0, at your option. See [LICENSE-MIT](../../LICENSE-MIT) and [LICENSE-APACHE](../../LICENSE-APACHE).
-
-Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+- Progress is saved in `<world>/.chunker/job.json`, the chosen structures in `<world>/.chunker/structures.json`, map previews in `<world>/.chunker/preview/`. The folder can be deleted after the generation.
 
 ## Project structure
 
@@ -310,12 +360,14 @@ Not an official Minecraft product. Not approved by or associated with Mojang or 
 │       │   ├── compare.rs   - world comparison
 │       │   ├── discover.rs  - world discovery
 │       │   ├── main.rs      - command-line interface
+│       │   ├── structures.rs - choice of structures
 │       │   └── web.rs       - web server and API
 │       ├── web/
 │       │   ├── app.js       - map, job controls and translations
 │       │   ├── index.html   - interface markup
 │       │   └── style.css    - styles
 │       └── Cargo.toml
+├── README/assets/           - screenshots
 ├── .github/workflows/       - CI and release builds
 └── Cargo.toml
 ```

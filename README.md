@@ -1,61 +1,89 @@
 # chunker
 
-Pre-generate Minecraft worlds while the server is stopped. Select an area on a live map or run [chunker-worldgen](https://github.com/mochensky/chunker-worldgen) through the [chunker CLI](README/en/README.md#command-line).
+![chunker](README/assets/banner_en.png)
 
-Currently supports **Minecraft Java Edition 26.3** only. Support for other versions is planned.
+Pre-generates [Minecraft: Java Edition](https://www.minecraft.net) worlds without running the server: put it next to the server on a VPS, open the page by IP, choose an area on the live map and get the same chunks as from the vanilla server, only faster.
 
-## Documentation
+> [!NOTE]
+> This is an unofficial project. It is not affiliated with or endorsed by Mojang or Microsoft.
 
-- [English](README/en/README.md)
-- [Русский](README/ru/README.md)
-
-## Quick start
-
-> [!IMPORTANT]
-> Stop the server or close the single-player world and make a backup first. Paper 26.3 build 277 uses a world layout that chunker cannot open directly.
-
-1. [Download chunker](https://github.com/mochensky/chunker/releases/latest) for your platform or [build from source](README/en/README.md#installation).
-2. Place the binary next to `server.properties` or `level.dat`.
-3. Run it from that folder. On Linux x86-64, use the commands below.
-
-   ```bash
-   chmod +x chunker-linux-amd64
-   ./chunker-linux-amd64 serve --host 127.0.0.1
-   ```
-
-4. Open the printed link on the same computer. For remote access, follow the [VPS setup guide](README/en/README.md#deploying-on-a-vps).
-5. Select a dimension and area, leave **Skip chunks that already exist** enabled and click **Start generation**.
+## Documentation:
+ - ### [English](README/en/README.md)
+ - ### [Русский](README/ru/README.md)
 
 ## Features
 
-- **Live map** - switch between terrain and biomes and follow generation in real time.
-- **Area selection** - draw a square, circle or rectangle in the Overworld, the Nether or the End.
-- **Job controls** - estimate disk usage and time, pause a job or resume it after a restart.
-- **[Terrain only](README/en/README.md#pre-generation-with-24-threads)** - leave structure placement, ores, trees and other features to the server.
+![Live map while an area is being generated](README/assets/map-en.png)
 
-<a id="performance"></a>
+**Generation**
 
-## Benchmarks
+- generates finished chunks with structures, ores, trees and structure mobs, or terrain only;
+- works in the Overworld, the Nether and the End and takes the world's data packs into account;
+- generates all structures, none or only the chosen ones;
+- does not touch chunks that already exist, unless you allow it.
 
-### chunker vs. Chunky (24 workers)
+**Web interface**
 
-**1,545 vs. 605 chunks/s** on the same 4,225 Overworld chunks. chunker saves decorated chunks offline. Chunky runs inside Paper and finishes lighting and initial mob spawning in the same pass.
+- shows a live map of the terrain and biomes that fills in during generation;
+- lets you choose a square, a circle or a rectangle with the mouse;
+- estimates the number of chunks, the disk space and the time before the start;
+- pauses, resumes and cancels a task, also after the program is restarted;
+- works on a phone, in English and Russian.
 
-| First pass | Chunks/s | First-pass speedup | Saved status | Total to `full` |
-|---|---:|---:|---|---:|
-| **chunker** | **1,545** | **2.56x** | `features` | **6.81 s** |
-| chunker `--terrain-only` | **2,073** | **3.43x** | `terrain` | 7.14 s |
-| [Chunky on Paper](https://modrinth.com/plugin/chunky/version/IGu4woND) | 605 | 1.00x | `full` | 6.99 s |
+**Servers**
 
-**Time to fully generated chunks** includes Chunky finishing the remaining work after either offline mode. With default chunker settings, time on the running server fell by **42%** (6.99 s to 4.08 s). Total time fell by 0.18 s.
+- opens worlds of the vanilla server, of Paper and of single-player games;
+- takes into account the seeds from `spigot.yml` and the Paper settings and the worlds created by plugins;
+- locks the world like the server does and refuses to write while the server is running;
+- a single file for Windows, Linux and macOS, everything is also available from the command line.
 
-Medians of three runs on a Ryzen 9 9900X with 24 workers, using adapted copies of a Paper world. Timings exclude server startup and shutdown.
+## Supported versions
 
-- [Full comparison and limitations](README/en/README.md#chunker-vs-chunky)
-- [Benchmark setup and results](https://github.com/mochensky/chunker-worldgen/blob/main/README/en/README.md#performance)
+| Minecraft Java Edition | Since chunker |
+|---|---|
+| 26.4.1 | 1.0.0 |
+| 26.4 | 1.0.0 |
+| 26.3 | 0.1.0 |
+
+## Quick start
+
+Ready-made builds for Windows, Linux and macOS are on the [releases](https://github.com/mochensky/chunker/releases/latest) page.
+
+Or build the project yourself:
+
+```bash
+git clone https://github.com/mochensky/chunker
+cd chunker
+cargo build --release --locked
+```
+
+Stop the Minecraft server, put the program into its folder and run it:
+
+```bash
+chmod +x chunker-linux-amd64
+./chunker-linux-amd64
+```
+
+Open the printed link in the browser, choose an area and click **Start generation**. The full instructions, including running on a VPS, are in the [documentation](README/en/README.md).
+
+> [!WARNING]
+> Make a backup of the world first. Keep the link private: anyone who has it can start a generation.
+
+## Performance
+
+Finished Overworld chunks generated and saved per second, 24 threads on a Ryzen 9 9900X:
+
+| Minecraft | Chunks/s | Terrain only, chunks/s |
+|---|---:|---:|
+| 26.4.1 | **1,512** | **2,068** |
+| 26.3 | **1,485** | **2,020** |
+
+The setup and the comparison with Chunky are in the [documentation](README/en/README.md#performance).
+
+## Also
+
+[chunker-worldgen](https://github.com/mochensky/chunker-worldgen) - the Rust library behind chunker, from me. Use it if you want to generate Minecraft chunks in your own program.
 
 ## License
 
-[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
-
-This is an unofficial project. It is not affiliated with or endorsed by Mojang or Microsoft.
+MIT or Apache-2.0
