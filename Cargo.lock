@@ -217,9 +217,9 @@ dependencies = [
 
 [[package]]
 name = "chunker-anvil"
-version = "0.3.2"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ecd3c37dda469518d4862caae347b4422ba1ac5d1b3c31a643012a00a097cece"
+checksum = "1c25aa7bccafe892cdace58c4c5d103cecd5af139eb76be8b3ac9ffa8d381b10"
 dependencies = [
  "chunker-nbt",
  "flate2",
@@ -228,18 +228,16 @@ dependencies = [
 
 [[package]]
 name = "chunker-data"
-version = "0.3.2"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "85118584759abce47f3ac21bfef1f23b8bcb19d01232b4e166e76a38288b7bae"
+checksum = "c2de93b109b57cfbdb7d23413d6a4dab1da078dd36142c40535ce90e69362204"
 dependencies = [
  "anyhow",
  "chunker-nbt",
  "parking_lot",
  "rustc-hash",
- "serde",
  "serde_json",
  "sha1",
- "thiserror",
  "tracing",
  "ureq",
  "zip",
@@ -247,9 +245,9 @@ dependencies = [
 
 [[package]]
 name = "chunker-nbt"
-version = "0.3.2"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "32de5f48a1c7ea2913a13195df8d5a9f3b7585ac01a8beb624930a5ff78a35ae"
+checksum = "667143e6e671e21205e67d3cc6eaeac6313e4a98ab99f5b1971fd7cf0b6cfdd2"
 dependencies = [
  "flate2",
  "thiserror",
@@ -257,9 +255,9 @@ dependencies = [
 
 [[package]]
 name = "chunker-worldgen"
-version = "0.3.2"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "27dfd8536450788b6bbea8239b8c06813997750ae6bae3be132b140efb8d3cba"
+checksum = "beea6c7969b63eafa2918b5003e02b1f67023815daa673e6ace8b2ae81e2c2ee"
 dependencies = [
  "anyhow",
  "chunker-anvil",
@@ -275,7 +273,6 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "thiserror",
  "tracing",
 ]
 
